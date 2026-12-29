@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drishti: One Unbroken Line</title>
+<meta name="robots" content="noindex">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"></script>
+<style type="text/tailwindcss">
+@theme { --color-midnight:#03101F; --color-navy:#071F3D; --color-royal:#0C3564; --color-cobalt:#134B86; --color-gold:#D2AB34; }
+</style>
+<style>
+@font-face{font-family:Rozha;src:url(rozha.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Anek;src:url(anek.woff2) format('woff2');font-weight:100 800;font-display:swap}
+:root{--etch:#164472;--mid:#03101F;--navy:#071F3D;--royal:#0C3564;--cobalt:#134B86;--gold:#D2AB34;--pad:clamp(22px,5vw,84px);--line:clamp(7px,.86vw,14px)}
+html{background:#071F3D;color-scheme:dark;scroll-padding-top:90px;overflow-x:clip}
+body{margin:0;position:relative;background:#071F3D;color:#fff;font:500 20px/1.5 Anek,'Segoe UI',sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+p{text-wrap:pretty}
+h1,h2,h3,.disp{font-family:Rozha,'Abril Fatface',Didot,serif;font-weight:400;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(46px,5.9vw,112px);line-height:.96}
+h2{font-size:clamp(43px,7.3vw,138px);line-height:.94}
+h3{font-size:clamp(36px,4.3vw,78px);line-height:.99}
+.wrap{padding-inline:var(--pad);max-width:1720px;margin-inline:auto;position:relative}
+.grid>*{min-width:0}
+a{color:inherit}
+:focus-visible{outline:4px solid #fff;outline-offset:4px}
+.btn,.btn2{display:inline-flex;align-items:center;justify-content:center;min-height:66px;padding:3px 32px 0;border:4px solid #fff;border-radius:0;cursor:pointer;font:700 20px/1.15 Anek,sans-serif;text-decoration:none;text-align:center;transition:background .15s,color .15s,border-color .15s}
+.btn{background:#fff;color:#03101F}.btn:hover{background:#03101F;color:#fff}
+.btn2{background:transparent;color:#fff}.btn2:hover{background:#fff;color:#03101F}
+canvas{display:block;width:100%;height:100%}
+.thread{position:absolute;top:0;left:0;width:100%;pointer-events:none;z-index:1;overflow:visible}
+.thread,.line{fill:none;stroke:var(--gold);stroke-width:var(--line);stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:8}
+main>*,.end{position:relative}.fore{position:relative;z-index:2}
+.top{position:fixed;inset:0 0 auto;z-index:20;background:#03101FFE}
+.top .in{display:flex;align-items:center;gap:clamp(18px,2.6vw,40px);height:76px;font-weight:600}
+.top a{text-decoration:none}.top nav a:hover{color:var(--gold)}
+.top svg{height:25px;fill:var(--gold);display:block}
+.leave{background:#fff;color:#03101F;padding:14px 17px 11px;font-weight:700;font-size:17px;line-height:1.2;white-space:nowrap}
+.leave:hover{background:var(--cobalt);color:#fff}
+/* hero */
+.hero{height:400vh}.still .hero{height:100svh}
+.hero .stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.hero canvas{position:absolute;inset:0}
+.say{position:absolute;inset:auto 0 0;padding-bottom:clamp(24px,5vh,60px)}
+@media(max-width:820px){.hero h1{font-size:clamp(40px,11.9vw,92px)}.say p{font-size:17px;line-height:1.38}.say{padding-bottom:14px}.btn,.btn2{width:100%;min-height:60px;font-size:18.5px;padding-inline:10px}}
+/* doubts */
+.doubts button{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;text-align:left;background:var(--royal);color:#fff;border:4px solid #fff;margin-bottom:12px;cursor:pointer;padding:19px 20px 16px;font:600 clamp(21px,1.75vw,28px)/1.22 Anek,sans-serif;text-wrap:balance;transition:background .15s,color .15s}
+.doubts button em{flex:none;font:700 17px/1.1 Anek,sans-serif;background:#fff;color:#03101F;padding:12px 14px 9px;text-align:center}
+.doubts button:hover{background:var(--cobalt)}
+.doubts button[aria-pressed=true]{background:var(--mid);border-color:var(--gold);color:var(--gold)}.doubts button[aria-pressed=true] em{background:none;color:#fff;padding-inline:0}
+[data-answer]{background:var(--mid);border:4px solid var(--gold);padding:clamp(22px,3vw,52px)}
+@media(max-width:899px){.doubts button em{font-size:15px;padding:10px 10px 7px;max-width:6em}.doubts [data-answer]{margin:-16px 0 12px;border-top:0}}
+/* services run sideways */
+.rail-sec{height:520vh}.rail-sec .stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.rail{position:relative;display:flex;width:400vw;height:100%;will-change:transform}
+.still .rail-sec{height:auto}.still .rail-sec .stage{position:relative;overflow-x:auto}
+.rail>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.svc{width:100vw;height:100%;padding:0 var(--pad);display:flex;align-items:flex-end}
+.svc:nth-child(1){background:var(--royal)}.svc:nth-child(2){background:var(--mid)}.svc:nth-child(3){background:var(--cobalt)}.svc:nth-child(4){background:var(--navy)}
+.svc>div{max-width:min(39vw,640px);padding-bottom:calc(14svh + 44px)}
+.svc h3{font-size:clamp(34px,4.1vw,80px)}
+@media(max-width:899px){.svc{align-items:flex-start}.svc>div{max-width:none;padding:0;margin-top:calc(50svh + 30px)}.svc p{font-size:18px;line-height:1.42;margin-top:14px}.svc h3{font-size:clamp(31px,9vw,60px)}}
+/* short screens: text shrinks before anything is allowed to leave the screen */
+@media(max-width:820px) and (max-height:720px){.hero h1{font-size:clamp(34px,10vw,72px)}.say p{font-size:16px;margin-top:12px}.say .btn,.say .btn2{min-height:52px}.say .mt-6{margin-top:14px;gap:8px}}
+@media(max-width:820px) and (max-height:600px){.say .btn2{display:none}}
+@media(max-width:899px) and (max-height:720px){.svc>div{margin-top:calc(50svh + 24px)}.svc h3{font-size:clamp(27px,7.8vw,46px)}.svc p{font-size:16.5px;margin-top:10px}}
+@media(max-width:899px) and (max-height:600px){.svc h3{font-size:clamp(23px,6.6vw,36px)}.svc p{font-size:15.5px;line-height:1.36;margin-top:8px}}
+@media(min-width:821px) and (max-height:660px){.hero h1{font-size:clamp(30px,8.4svh,56px)}.say p{font-size:17px;margin-top:12px}.say .btn,.say .btn2{min-height:54px}.say .mt-6{margin-top:16px}.svc h3{font-size:clamp(24px,6svh,40px)}.svc p{font-size:17px;margin-top:10px}.svc>div{padding-bottom:calc(14svh + 26px)}}
+@media(min-width:600px) and (max-height:480px){.say p{font-size:15px;max-width:25em;line-height:1.3}.say .btn,.say .btn2{width:auto;min-height:44px;font-size:15.5px}.say{padding-bottom:10px}.svc p{font-size:15px;line-height:1.3}}
+.fills path{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .22s cubic-bezier(.3,1.5,.6,1)}.fills .on{transform:none}.fills .w{fill:#fff}.fills .g{fill:var(--gold)}
+.still .fills path{transform:none}
+.stamp{position:absolute;font:700 clamp(18px,1.7vw,27px)/1 Anek,sans-serif;color:#fff;opacity:0}.stamp.on,.still .stamp{opacity:1}
+/* steps: each floor fills hard from the line */
+.step{position:relative;display:grid;grid-template-columns:clamp(74px,13vw,220px) 1fr;gap:clamp(18px,4vw,70px);align-items:center;background:var(--mid);margin-bottom:10px;overflow:hidden}
+.step::before{content:"";position:absolute;inset:0;background:var(--cobalt);transform-origin:0 0;transform:scaleX(calc(clamp(0,(var(--p,1) - .12)*1.9,1)))}
+.step>*{position:relative}
+.step b{display:grid;place-items:center;align-self:stretch;background:#fff;color:#03101F;font:400 clamp(58px,8.6vw,160px)/1 Rozha,serif;padding:.12em 0}
+.step div{padding:clamp(22px,3vw,46px) 22px clamp(18px,2.6vw,40px) 0}
+/* dossier */
+.sheet{background:#fff;color:#03101F;padding:clamp(22px,4.6vw,76px)}
+.log{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:0 18px}.log>*{margin:0;padding:13px 0 10px;border-top:3px solid #03101F}.log time{font-weight:700}
+.bar{position:relative;white-space:nowrap}.bar::after{content:"";position:absolute;inset:-.02em -.16em .06em;background:#03101F;transform-origin:100% 0}
+.bar.lift::after{transform:scaleX(calc(1 - clamp(0,(var(--p,1) - var(--at))*7,1)))}.bar.lift{color:#0C3564;font-weight:700}.disp .bar.lift{color:var(--cobalt);font-weight:400}.disp .bar::after{inset:.12em -.06em .1em}
+@media(max-width:374px){.log{font-size:15.5px;gap:0 10px}}
+/* refusals */
+.edge{height:var(--line)}
+.no li{font:400 clamp(41px,6.6vw,126px)/1 Rozha,serif;letter-spacing:-.012em;padding:.1em 0;text-wrap:balance;transform:translateY(calc((1 - clamp(0,var(--p,1)*1.5,1))*46px));}
+/* check */
+.yn{display:inline-flex;gap:8px}.yn button{min-width:92px;min-height:60px;background:var(--cobalt);border:4px solid #fff;color:#fff;font:700 20px Anek,sans-serif;padding-top:3px;cursor:pointer}
+.yn button:hover{background:#fff;color:#03101F}.yn button[aria-pressed=true]{background:#fff;border-color:#fff;color:#03101F}
+.res{background:var(--mid);border-left:var(--line) solid var(--gold);padding:clamp(26px,3.6vw,58px)}
+[data-state=no] .res{background:#fff;color:#03101F}[data-state=ok] .res{background:var(--cobalt)}
+details{display:flow-root;background:var(--royal);margin-bottom:8px;padding:0 clamp(18px,2vw,34px)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:24px 0 20px;font:400 clamp(26px,2.6vw,44px)/1.05 Rozha,serif}
+summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none;width:24px;height:24px;background:linear-gradient(var(--gold),var(--gold)) 50%/100% 6px no-repeat,linear-gradient(var(--gold),var(--gold)) 50%/6px 100% no-repeat}
+details[open]{background:var(--cobalt)}details[open] summary::after{background:linear-gradient(#fff,#fff) 50%/100% 6px no-repeat}
+@media(max-width:345px){.top svg{height:20px}.leave{font-size:14px;padding-inline:11px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap in">
+  <a href="#top" aria-label="Drishti, top of page"><svg data-logo="word" aria-hidden="true"></svg></a>
+  <nav class="hidden lg:flex gap-9 ml-auto"><a href="#services">Services</a><a href="#process">How it works</a><a href="#limits">What we refuse</a><a href="#questions">Questions</a></nav>
+  <a class="leave ml-auto lg:ml-0" href="https://www.google.com" rel="noreferrer">Leave this site</a>
+</div></header>
+
+<main id="top">
+<section class="hero" data-scene="pin" id="hero"><div class="stage">
+  <canvas aria-hidden="true"></canvas><h2 class="sr-only">Facts before feelings.</h2>
+  <div class="say"><div class="wrap">
+    <h1 class="max-w-[7.4em]">Verified intelligence when certainty matters most.</h1>
+    <p class="mt-5 mb-0 max-w-[31em]">Discreet, lawful private investigation, risk management, and behavioral suspect profiling for individuals, families, and enterprises across Bengaluru and India.</p>
+    <div class="mt-6 flex flex-wrap gap-3"><a class="btn" href="#begin">Request a Confidential Consultation</a><a class="btn2" href="#services">Explore Our Services</a></div>
+  </div></div>
+</div></section>
+
+<section class="bg-royal pt-[17vh] pb-[15vh]"><div class="wrap grid lg:grid-cols-[1.25fr_1fr] gap-10 lg:gap-20 items-end">
+  <h2>We replace guesswork with verified facts.</h2>
+  <div class="text-[clamp(20px,1.55vw,25px)]"><p class="m-0">Drishti is a confidential, ethical private investigation and risk advisory built for high-stakes personal and corporate decisions. We deliver objective, timestamped, evidence-grade dossiers strictly within Indian law, without intimidation, drama, or hidden risk.</p>
+  <p class="mt-5 mb-0">From the first call to the last page, every fact has a source and a keeper. One line, never broken. In court it is called chain of custody.</p></div>
+</div></section>
+
+<section class="py-[16vh] doubts" data-doubts><div class="wrap">
+  <h2>What is worrying you?</h2><p class="mt-6 mb-10 max-w-[30em] text-[clamp(20px,1.6vw,25px)]">Tap the doubt closest to yours. You will see what we can prove, how, and where we stop.</p>
+  <div class="grid lg:grid-cols-[1fr_1.25fr] gap-10 lg:gap-16 items-stretch">
+    <div>
+      <button data-doubt aria-pressed="true">“He does not work where he says he does.”</button><button data-doubt aria-pressed="false">“Someone inside is leaking our pricing.”</button><button data-doubt aria-pressed="false">“Those late meetings do not add up.”</button><button data-doubt aria-pressed="false">“He took the money and disappeared.”</button></div>
+    <div data-answer aria-live="polite"><p class="mb-3">What we can establish</p>
+      <p class="disp text-[clamp(34px,3.9vw,74px)] leading-[1] m-0 lg:min-h-[4em]" data-fact data-in>Whether the employer, the role and the dates he gave are true.</p>
+      <div class="grid sm:grid-cols-3 gap-x-8 gap-y-4 mt-9"><div><strong class="text-gold">How</strong><p class="m-0" data-how data-in>Employment and education checks, public records and community references.</p></div><div><strong class="text-gold">Where we stop</strong><p class="m-0" data-not data-in>We will not open private bank or phone records.</p></div><div><strong class="text-gold">Service</strong><p class="m-0" data-to data-in>Background verification</p></div></div></div>
+  </div>
+</div></section>
+
+<section class="rail-sec" data-scene="pin" id="services"><div class="stage"><div class="rail">
+  <article class="svc"><div><h3>Pre-matrimonial and personal background verification</h3><p class="mt-5 mb-0">Identity, education, employment claims, financial standing, prior marital history, public court records, and community reputation, checked before a major commitment.</p></div></article>
+  <article class="svc"><div><h3>Corporate due diligence and fraud investigation</h3><p class="mt-5 mb-0">Executive vetting, vendor integrity and conflict-of-interest checks, internal theft inquiries, IP leakage assessments, and asset verification.</p></div></article>
+  <article class="svc"><div><h3>Discreet surveillance and activity verification</h3><p class="mt-5 mb-0">Lawful observation strictly in public spaces, with behavioral pattern logging and timestamped photo and video documentation.</p></div></article>
+  <article class="svc"><div><h3>Cyber hygiene, skip tracing and suspect profiling</h3><p class="mt-5 mb-0">Open-source intelligence, digital footprint analysis, and lawful locating of missing persons, witnesses, or absconding debtors.</p></div></article>
+  <svg class="line" aria-hidden="true"></svg><svg class="fills" aria-hidden="true"></svg>
+  <span class="stamp">09:12</span><span class="stamp">09:47</span><span class="stamp">18:05</span>
+</div></div></section>
+
+<section class="py-[16vh]" id="process"><i data-draw="via" data-start class="block absolute h-px w-px top-0 right-[9px] lg:right-[min(44px,2.8vw)]"></i><div class="wrap">
+  <h2 class="fore max-w-[7.4em] mb-[9vh]">Five steps, in this order, every time.</h2>
+  <div class="fore">
+    <div class="step" data-scene="enter"><b>1</b><div><h3>Encrypted initial briefing</h3><p class="mt-2 mb-0 max-w-[32em]">Tell us what you need to know. A preferred alias is fine at this stage.</p></div></div>
+    <div class="step" data-scene="enter"><b>2</b><div><h3>Legal and risk screening</h3><p class="mt-2 mb-0 max-w-[32em]">We check your lawful interest and everyone’s safety before anything starts.</p></div></div>
+    <div class="step" data-scene="enter"><b>3</b><div><h3>Retainer and mutual agreement</h3><p class="mt-2 mb-0 max-w-[32em]">Both sides sign the same confidentiality and liability terms.</p></div></div>
+    <div class="step" data-scene="enter"><b>4</b><div><h3>Covert, lawful execution</h3><p class="mt-2 mb-0 max-w-[32em]">Field and desk work, strictly within Indian law, with chain-of-custody records.</p></div></div>
+    <div class="step" data-scene="enter"><b>5</b><div><h3>Evidence-grade final dossier and post-case purge</h3><p class="mt-2 mb-0 max-w-[32em]">You receive the dossier. Raw files are permanently purged 30 days later.</p></div></div>
+  </div>
+</div></section>
+
+<section class="bg-cobalt py-[14vh]"><i data-draw="via" class="block absolute h-px w-px top-[calc(100%-9vh)] right-[9px] lg:right-[min(44px,2.8vw)]"></i><div class="wrap grid lg:grid-cols-[.72fr_1fr] gap-12 lg:gap-20 items-start">
+  <div class="lg:sticky lg:top-32"><h2>What you hold at the end.</h2><p class="mt-7 max-w-[26em]">Times, places and sources, written so a lawyer can use it. You see what answers your question. Details about other people stay covered.</p></div>
+  <div class="sheet fore" data-scene="enter">
+    <div class="flex flex-wrap justify-between gap-x-6 mb-7"><strong>Final dossier, page 4</strong><span>Specimen, not a real case</span></div>
+    <h3 class="mb-7 !text-[clamp(34px,3.4vw,58px)]">Employment claim, field verification</h3>
+    <div class="log"><time>09:12</time><p>Subject leaves <span class="bar">Indiranagar home</span> on foot.</p><time>09:47</time><p>Arrives at <span class="bar lift" style="--at:.35">a co-working space</span>. Photographs 3 to 5, from the public road.</p><time>11:20</time><p>Named employer confirms <span class="bar lift" style="--at:.5">no record of the subject</span>, in writing.</p><time>18:05</time><p>Leaves with <span class="bar">Mr. R. Menon</span>. Observation ends.</p></div>
+    <p class="disp text-[clamp(33px,3.3vw,58px)] leading-[1.02] mt-8 mb-0">Finding: the employment claim is <span class="bar lift" style="--at:.72">not supported.</span></p>
+  </div>
+</div></section>
+
+<section class="bg-midnight pt-[16vh] pb-[15vh]" id="limits"><i data-draw="via" data-early class="block absolute h-px w-px top-[7vh] left-[9px] lg:left-[min(44px,2.8vw)]"></i>
+  <div class="wrap fore"><h2 class="max-w-[7em]">The line we do not cross.</h2></div>
+  <div class="edge my-[8vh]" data-draw="rule"></div>
+  <div class="wrap fore"><ul class="no list-none p-0 m-0"><li data-scene="enter">Wiretapping, or hacking a phone or email</li><li data-scene="enter">Buying or stealing call records</li><li data-scene="enter">Hiding GPS trackers on private property</li><li data-scene="enter">Entering private premises</li><li data-scene="enter">Posing as police or officials</li></ul>
+  <p class="mt-10 mb-0 max-w-[32em]">These limits are written into the agreement you sign. Evidence gathered unlawfully helps nobody, least of all you.</p></div>
+</section>
+
+<section class="py-[16vh]" data-check data-state="open"><div class="wrap fore">
+  <h2 class="max-w-[8em]">We also turn some clients down.</h2>
+  <div class="grid lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-24 mt-12 items-start">
+    <div class="grid gap-7">
+      <div data-q="a" class="flex flex-wrap justify-between items-center gap-4"><p class="m-0 max-w-[21em] text-[22px] leading-[1.35]">Is there a restraining order between you and this person?</p><span class="yn"><button value="yes" aria-pressed="false">Yes</button><button value="no" aria-pressed="false">No</button></span></div>
+      <div data-q="b" class="flex flex-wrap justify-between items-center gap-4"><p class="m-0 max-w-[21em] text-[22px] leading-[1.35]">Do you plan to confront them, or publish what we find?</p><span class="yn"><button value="yes" aria-pressed="false">Yes</button><button value="no" aria-pressed="false">No</button></span></div>
+      <div data-q="c" class="flex flex-wrap justify-between items-center gap-4"><p class="m-0 max-w-[21em] text-[22px] leading-[1.35]">Do you want access to their phone, accounts or call records?</p><span class="yn"><button value="yes" aria-pressed="false">Yes</button><button value="no" aria-pressed="false">No</button></span></div>
+    </div>
+    <div class="res" data-result aria-live="polite"><h3>Answer the three questions.</h3><p class="mt-4 mb-0">One yes stops the intake before any details are taken.</p></div>
+  </div>
+</div></section>
+
+<section class="bg-royal py-[15vh]"><div class="wrap">
+  <h2 class="fore max-w-[8em]">Both sides sign. Both sides are bound.</h2>
+  <div class="mt-[12vh] grid md:grid-cols-2 h-[440px] md:h-[clamp(240px,25vw,400px)]" data-draw="pair">
+    <div class="grid place-content-center text-center"><p class="disp m-0 text-[clamp(50px,6vw,104px)] leading-none">You</p></div>
+    <div class="grid place-content-center"><svg data-logo="word" class="h-[clamp(42px,5vw,84px)] fill-white" aria-hidden="true"></svg></div>
+  </div>
+  <dl class="fore grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10 mt-[14vh] mb-0">
+    <div class="flex flex-col-reverse justify-end"><dt>Cases completed</dt><dd class="disp text-[clamp(50px,6.6vw,120px)] leading-none m-0">XXX+</dd></div>
+    <div class="flex flex-col-reverse justify-end"><dt>Individuals and firms served</dt><dd class="disp text-[clamp(50px,6.6vw,120px)] leading-none m-0">XXX+</dd></div>
+    <div class="flex flex-col-reverse justify-end"><dt>NDA-protected</dt><dd class="disp text-[clamp(50px,6.6vw,120px)] leading-none m-0">100%</dd></div>
+    <div class="flex flex-col-reverse justify-end"><dt>Business days, on average</dt><dd class="disp text-[clamp(50px,6.6vw,120px)] leading-none m-0">X to Y</dd></div>
+  </dl><p class="fore mt-8 mb-0 text-[17px]">Placeholder figures, to be confirmed before launch.</p>
+</div></section>
+
+<section class="py-[15vh]" id="questions"><i data-draw="via" data-early class="block absolute h-px w-px top-[8vh] right-[9px] lg:right-[min(44px,2.8vw)]"></i><div class="wrap grid lg:grid-cols-[.72fr_1fr] gap-10 lg:gap-20">
+  <h2>Asked in the first call.</h2>
+  <div class="fore">
+    <details open><summary>Is my identity kept completely confidential?</summary><p class="mt-0 mb-7 max-w-[36em]">Yes. Every initial briefing and active case is protected by mutual non-disclosure obligations. We never disclose client identities to subjects or third parties.</p></details>
+    <details><summary>Do you hack phones, trace calls, or enter private homes?</summary><p class="mt-0 mb-7 max-w-[36em]">No. We operate strictly within Indian law. We do not perform illegal wiretapping, hacking, unauthorized GPS tracking, or trespass.</p></details>
+    <details><summary>How long does a typical investigation take?</summary><p class="mt-0 mb-7 max-w-[36em]">Turnaround varies by service and complexity, typically communicated clearly in your Case Order after initial risk screening.</p></details>
+    <details><summary>What happens to my data after the case closes?</summary><p class="mt-0 mb-7 max-w-[36em]">Raw investigative files are permanently purged 30 days after final dossier delivery unless you submit a written legal-hold request.</p></details>
+  </div>
+</div></section>
+</main>
+
+<section class="end bg-cobalt" id="begin"><i data-draw="via" class="hidden lg:block absolute h-px w-px top-[9vh] left-[9%]"></i>
+  <div class="wrap pt-[19vh] pb-[15vh] text-center fore"><h2 class="mx-auto max-w-[7.6em]">Tell us what you need to be sure of.</h2>
+    <div class="mt-[11vh]"><button class="btn lg:!min-h-[92px] lg:!px-12 lg:!text-[25px]" data-draw="frame" data-next>Request a Confidential Consultation</button></div><p data-note role="status" class="min-h-[1.6em] mt-10 mb-0"></p></div>
+  <footer class="bg-midnight fore"><div class="wrap py-8 flex flex-wrap justify-between gap-x-10 gap-y-2 text-[17px]"><span>Drishti Investigation &amp; Risk Advisory, Bengaluru</span><span>Design prototype. Nothing is sent or saved.</span></div></footer>
+</section>
+<svg class="thread" aria-hidden="true"></svg>
+
+<script src="logo.js"></script><script src="motion.js"></script><script src="content.js"></script><script src="gl.js"></script><script src="line.js"></script>
+<script>
+{
+const c = document.querySelector('.hero canvas'), say = document.querySelector('.say'), b = Plate(c, CUT_FRAG, ['R', 'C', 'O', 'M', 'T', 'Z', 'P', 'E', 'D', 'W', 'F', 'B', 'G', 'N']);
+if (b) {
+  const m = document.createElement('canvas'); m.width = m.height = 1024; const x = m.getContext('2d'); x.scale(.5, .5); x.fillStyle = '#fff'; for (const k of ['hat', 'eye', 'iris']) x.fill(new Path2D(LOGO[k]), 'evenodd');
+  const two = (cv, r) => { const W = cv.width, H = cv.height, px = cv.getContext('2d').getImageData(0, 0, W, H).data, a = new Float32Array(W * H), out = new Uint8Array(W * H * 4); for (let i = 0; i < a.length; i++) a[i] = px[i * 4 + 3]; const s = soften(a, W, H, r); for (let y = 0; y < H; y++) for (let i = 0; i < W; i++) { const o = ((H - 1 - y) * W + i) * 4, q = y * W + i; out[o] = a[q]; out[o + 1] = Math.min(255, s[q] * 1.6); out[o + 3] = 255; } return { width: W, height: H, data: out }; };
+  const css = getComputedStyle(document.documentElement), rgb = n => css.getPropertyValue(n).trim().match(/[0-9a-f]{2}/gi).map(v => parseInt(v, 16) / 255); b.u.G = rgb('--navy'); b.u.N = rgb('--etch');
+  b.u.M = b.texture(two(m, 26), 0); b.u.O = [1024, 1048];
+  let w, h, d, p = 0, k = Motion.still ? 1 : 0, lw = 0, lh = 0; const mix = (a, b, t) => a + (b - a) * t, hard = t => t < .5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2;
+  const words = () => { const t = document.createElement('canvas'), ph = w <= 820; t.width = Math.min(c.width, 1100); t.height = Math.round(t.width * h / w); const x = t.getContext('2d'), s = t.width / w; x.scale(s, s); x.fillStyle = '#fff'; const L = ph ? ['Facts', 'before', 'feelings.'] : ['Facts before', 'feelings.']; x.font = '400 100px Rozha, serif'; const size = Math.min(w * .9 / Math.max(...L.map(q => x.measureText(q).width)) * 100, h * (ph ? .24 : .40)); x.font = `400 ${size}px Rozha, serif`; const lh = size * .93, y0 = h / 2 + 30 - (L.length - 1) * lh / 2 + size * .28; L.forEach((q, i) => x.fillText(q, ph ? w * .055 : w * .05, y0 + i * lh)); b.u.T = b.texture(two(t, Math.round(t.width * .016)), 1); };
+  const set = () => { const ph = w <= 820, z = hard(Motion.seg(p, 0, .34)), full = Math.hypot(w, h), room = say.offsetTop + say.querySelector('h1').offsetTop - 76;
+    const z0 = ph ? Math.min(w * .98 / 622, (room - (h < 740 ? 46 : 16)) / 262) : w * .455 / 622, z1 = ph ? w * .93 / 1190 : Math.min(h * .80 / 846, w * .5 / 1190), Z = mix(z0, z1, z);
+    b.u.R = [c.width, c.height]; b.u.D = d; b.u.Z = Z * d; b.u.P = (ph ? 9 : Math.max(11, w * .0092)) * d;
+    b.u.C = [(ph ? .5 : mix(.745, .5, z)) * w * d, (ph ? mix(76 + room * .47, h * .6, z) : mix(.47 * h, .53 * h + 230 * Z, z)) * d];
+    b.u.E = mix((ph ? w * .52 : w * .30) * k, full, Motion.seg(p, 0, .26)) * d; b.u.F = mix(ph ? w * .62 : w * .32, full * 1.4, z) * d; b.u.B = Motion.seg(p, .02, .22); const ease = t => t * t * (3 - 2 * t); b.u.W = .5 * ease(Motion.seg(p, .44, .56)) + .5 * ease(Motion.seg(p, .575, .72)); b.draw(); };
+  const fit = () => { if (c.clientWidth === lw && c.clientHeight === lh) return; lw = c.clientWidth; lh = c.clientHeight; ({ w, h, d } = b.size(3.4e6)); words(); set(); };
+  document.fonts.load('40px Rozha').finally(() => { fit(); new ResizeObserver(fit).observe(c); new ResizeObserver(() => w && set()).observe(say);
+    Motion.on('#hero', v => { p = Motion.still ? 0 : v; const o = Motion.seg(p, .03, .11); say.style.transform = `translateX(${-o * 105}%)`; say.style.visibility = o === 1 ? 'hidden' : ''; set(); });
+    if (!Motion.still) { let t0; requestAnimationFrame(function run(t) { t0 ??= t; k = Math.min(1, (t - t0) / 1300); set(); if (k < 1) requestAnimationFrame(run); }); } });
+}
+let t; const rebuild = () => { clearTimeout(t); t = setTimeout(() => { Rail.build(); Thread.build(); }, 120); };
+document.fonts.ready.then(rebuild); new ResizeObserver(rebuild).observe(document.querySelector('main')); Motion.on('#services', Rail.set); if (Motion.still) document.querySelector('.rail-sec .stage').tabIndex = 0;
+}
+</script>
+</body>
+</html>
