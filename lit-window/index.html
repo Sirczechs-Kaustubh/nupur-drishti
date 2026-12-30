@@ -19,7 +19,7 @@ h1,h2,h3,.disp{font-family:Archivo,'Arial Black',sans-serif;font-weight:850;font
 h1{font-size:clamp(33px,3.85vw,76px);line-height:1.0}
 h2{font-size:clamp(34px,6vw,116px);line-height:.98}
 h3{font-size:clamp(26px,3.1vw,56px);line-height:1.04}
-.wrap{padding-inline:var(--pad);max-width:1720px;margin-inline:auto}
+.wrap{padding-inline:var(--pad);max-width:1960px;margin-inline:auto}
 .grid>*{min-width:0}
 a{color:inherit}
 :focus-visible{outline:4px solid #fff;outline-offset:4px}
@@ -36,10 +36,10 @@ a{color:inherit}
 @supports(height:1svh){.city .stage{--bar:calc(100lvh - 100svh)}}
 .city canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .say{position:absolute;inset:auto 0 var(--bar);padding-bottom:clamp(24px,5vh,60px);z-index:2}
-.cap{position:absolute;left:0;bottom:var(--bar);width:min(47vw,820px);background:var(--pine);padding:clamp(28px,4vw,72px) clamp(24px,3.4vw,64px) clamp(28px,4vw,66px) max(var(--pad),calc((100vw - 1720px)/2 + var(--pad)));transform:translateY(28px);opacity:0;visibility:hidden;transition:transform .25s,opacity .25s,visibility 0s .25s;z-index:2}
+.cap{position:absolute;left:0;bottom:var(--bar);width:min(47vw,820px);background:var(--pine);padding:clamp(28px,4vw,72px) clamp(24px,3.4vw,64px) clamp(28px,4vw,66px) max(var(--pad),calc((100vw - 1960px)/2 + var(--pad)));transform:translateY(28px);opacity:0;visibility:hidden;transition:transform .25s,opacity .25s,visibility 0s .25s;z-index:2}
 .cap.on{transform:none;opacity:1;visibility:visible;transition:transform .6s cubic-bezier(.2,.75,.2,1) .2s,opacity .4s .2s,visibility 0s .2s}
 .city .stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 95% at 55% 45%,transparent 55%,#0B0212B3 100%)}
-.facts{position:absolute;inset:74px 0 var(--bar);display:grid;align-content:center;padding-inline:max(var(--pad),calc((100vw - 1720px)/2 + var(--pad)));z-index:2;pointer-events:none}
+.facts{position:absolute;inset:74px 0 var(--bar);display:grid;align-content:center;padding-inline:max(var(--pad),calc((100vw - 1960px)/2 + var(--pad)));z-index:2;pointer-events:none}
 .facts span{display:block;font:850 min(clamp(50px,12.4vw,250px),25svh)/.9 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.045em;overflow:hidden;padding-bottom:.13em;margin-bottom:-.13em}.facts i{display:block;font-style:normal;transform:translateY(130%);transition:transform .8s cubic-bezier(.2,.75,.2,1)}.facts.on i{transform:none}.facts.on span:nth-child(2) i{transition-delay:.12s}.facts.on span:nth-child(3) i{transition-delay:.24s}
 @media(max-width:820px){h1{font-size:clamp(28px,8.7vw,74px)}.say p{font-size:16.5px;line-height:1.42}.say{padding-bottom:14px}.btn,.btn2{width:100%;min-height:60px;font-size:17px;padding-inline:8px}.cap{width:100%;padding:24px var(--pad) 26px}.cap p{font-size:17px;line-height:1.42}.cap h3{font-size:clamp(25px,7.4vw,48px)}.facts{align-content:start;padding-top:38px}.facts span{font-size:min(17.2vw,22svh)}}
 /* short screens: text shrinks before anything is allowed to leave the screen */
@@ -79,6 +79,75 @@ summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none
 @media(max-width:374px){.panes button{font-size:15px;padding:12px}.log{font-size:15.5px;gap:0 10px}}
 .facade{display:block;width:100%}
 @media(max-width:345px){.top svg{height:20px}.leave{font-size:14px;padding-inline:11px}}
+
+.more,br.wide{display:none}
+.less{font-size:clamp(34px,5vw,96px)}
+.cap h3 button{all:unset;cursor:inherit}
+/* ---------- laptop and desktop: every section is composed for one screen ---------- */
+@media(min-width:1024px){
+:root{--air:clamp(58px,10vh,104px);--edge:max(var(--pad),calc((100vw - 1960px)/2 + var(--pad)))}
+.sec{padding-block:var(--air)!important}
+h2{font-size:clamp(46px,min(5.4vw,10.6vh),104px)}
+.city .say{inset:74px 0 var(--bar);padding:0;display:flex;align-items:center}.say .wrap{width:100%}
+.city h1{font-size:clamp(38px,min(4.15vw,8.4vh),82px)}.say p{font-size:clamp(17px,1.36vw,24px);max-width:27em}.say .mt-6{flex-wrap:nowrap}.say .btn,.say .btn2{padding-inline:clamp(12px,1.5vw,30px);font-size:clamp(15px,1.24vw,20px);min-height:clamp(54px,8vh,72px);white-space:nowrap}
+/* services: one directory stays beside the city; the lit entry is the one you are looking at */
+.caps{position:absolute;inset:74px auto var(--bar) 0;width:43vw;z-index:2;background:var(--pine);display:flex;flex-direction:column;justify-content:center;gap:clamp(6px,1vh,10px);padding:20px clamp(20px,2.2vw,44px) 20px calc(var(--edge) - clamp(14px,1.5vw,28px));transform:translateX(-101%);visibility:hidden;transition:transform .55s cubic-bezier(.2,.75,.2,1),visibility 0s .55s}
+.caps.on{transform:none;visibility:visible;transition:transform .7s cubic-bezier(.2,.75,.2,1),visibility 0s}
+.caps .cap{position:relative;left:auto;bottom:auto;width:auto;opacity:1;visibility:inherit;transform:none;transition:background .35s;background:transparent;padding:clamp(12px,2vh,22px) clamp(14px,1.5vw,28px);display:grid;grid-template-columns:auto 1fr;column-gap:clamp(14px,1.4vw,26px);cursor:pointer}
+.caps .cap::before{content:"";width:clamp(17px,1.5vw,28px);aspect-ratio:1/1.12;margin-top:.24em;background:var(--night);transition:background .35s,box-shadow .35s}
+.caps .cap:hover{background:var(--green)}.caps .cap.on{background:var(--night);cursor:default}.caps .cap.on::before{background:#F0C45A;box-shadow:0 0 26px #F0C45A99}
+.caps h3{font-size:clamp(20px,min(1.95vw,3.7vh),38px);line-height:1.1}.caps .cap.on h3{color:#F0C45A}
+.caps .fold{grid-column:2;display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.75,.2,1)}.caps .fold p{overflow:hidden;margin:0;font-size:clamp(17px,1.32vw,23px);line-height:1.45;visibility:hidden;transition:visibility .5s}.caps .fold p::before{content:"";display:block;height:.6em}
+.caps .cap.on .fold{grid-template-rows:1fr}.caps .cap.on .fold p{visibility:inherit}
+.claim{display:block!important}.claim h2{font-size:clamp(56px,min(7.3vw,15vh),140px)}.claim>div{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,4vw,80px);margin-top:clamp(24px,5vh,48px)}.claim>div p{margin:0!important}
+.head{display:grid;grid-template-columns:auto minmax(0,24em);justify-content:space-between;column-gap:48px;align-items:end;margin-bottom:clamp(24px,4.4vh,44px)}.head h2{white-space:nowrap}.head p{margin:0 0 .2em!important;font-size:clamp(18px,1.4vw,25px)}
+.pick{gap:clamp(20px,2vw,36px)!important}.panes button{min-height:clamp(170px,26vh,280px);font-size:clamp(20px,1.75vw,32px)}
+[data-answer]{padding:clamp(24px,2.6vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}[data-answer]>p{margin-bottom:0}[data-answer] [data-fact]{min-height:3.15em!important;margin-top:-10px;font-size:clamp(28px,min(2.8vw,5.4vh),54px)}[data-answer] .mt-7{margin-top:0;grid-template-columns:1fr 1fr;gap:16px 32px}[data-answer] .mt-7 p{font-size:clamp(17px,1.3vw,22px);line-height:1.42}
+/* five floors: one line of heading, then number, name, detail, window */
+#process>.wrap{margin-bottom:clamp(24px,4.4vh,44px)}#process h2{max-width:none;white-space:nowrap;font-size:clamp(38px,min(4.05vw,9vh),78px)}
+.floor{grid-template-columns:calc(var(--edge) + clamp(96px,9.4vw,180px)) 1fr clamp(110px,11vw,210px);gap:0;padding-right:var(--edge);border-bottom-width:8px}.floor b{font-size:clamp(60px,min(6.6vw,12vh),126px);padding-left:var(--edge)}
+.floor div{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:clamp(24px,3vw,60px);padding:clamp(18px,2.9vh,34px) clamp(24px,3vw,60px) clamp(18px,2.9vh,34px) 0}.floor h3{font-size:clamp(24px,min(2.15vw,4vh),42px)}.floor p{margin:0;font-size:clamp(17px,1.32vw,23px);line-height:1.42}.floor u{margin:clamp(10px,1.5vh,16px) 0}
+.proof{grid-template-columns:.72fr 1fr!important}.proof h2{font-size:clamp(46px,min(5.2vw,10.6vh),100px)!important}.sheet{padding:clamp(28px,3.2vw,58px)}.log>*{padding:9px 0}
+.proof h3{margin-bottom:18px!important;font-size:clamp(23px,1.95vw,38px)!important}.proof .disp{margin-top:20px!important;font-size:clamp(23px,2vw,38px)}.proof .mb-7{margin-bottom:16px}
+.out{display:grid;grid-template-columns:auto minmax(0,21em);justify-content:space-between;align-items:end;column-gap:48px;margin-bottom:clamp(24px,4.4vh,44px)}.out h2{max-width:none;white-space:nowrap;font-size:clamp(42px,min(4.9vw,10vh),94px)}.out p{margin:0 0 .25em!important}
+.no li{font-size:clamp(36px,min(4.7vw,8.2vh),92px);padding:.27em 0}
+.turn h2{max-width:none;white-space:nowrap;font-size:clamp(42px,min(4.7vw,10vh),90px)}
+.turn .grid.mt-12{grid-template-columns:1.6fr 1fr!important;gap:clamp(20px,2vw,36px)!important;align-items:stretch!important;margin-top:clamp(24px,4.4vh,44px)}
+.turn .grid.gap-8{gap:10px;grid-auto-rows:1fr}[data-q]{flex-wrap:nowrap!important;background:var(--night);padding:16px clamp(18px,2vw,34px)}[data-q] p{font-size:clamp(19px,1.6vw,28px)}.yn button{flex:none}.res{display:flex;flex-direction:column;justify-content:center}.res h3{font-size:clamp(28px,2.6vw,48px)}
+/* questions pair up like windows on a floor */
+.asked{display:block!important}.asked h2{font-size:clamp(46px,min(5.4vw,10.6vh),104px)!important}.asked .top-row{display:flex;justify-content:space-between;align-items:end;gap:48px;margin-bottom:clamp(24px,4.4vh,44px)}.asked .more{display:flex;align-items:center;gap:24px}.asked .more p{margin:0;max-width:15em}
+.asked .qs{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}.asked details{margin:0}summary{font-size:clamp(20px,1.7vw,31px)}
+/* close: heading, button and the whole lit name on the last screen */
+#begin{padding-top:clamp(44px,8vh,80px)}.close{display:grid;grid-template-columns:1fr auto;align-items:end;gap:0 48px}.close h2{font-size:clamp(46px,min(5.6vw,11vh),108px);max-width:none}.close .mt-10{margin:0 0 .3em}.close [data-note]{grid-column:1/-1;margin:10px 0 14px;text-align:right}
+#begin footer .wrap{padding-block:22px}
+}
+/* second pass */
+@media(min-width:1024px){
+br.wide{display:inline}
+.claim h2{white-space:nowrap;font-size:clamp(50px,min(6.55vw,15vh),128px)}
+.head h2{font-size:clamp(44px,min(4.9vw,10.4vh),96px)}
+.floor b{font-size:clamp(54px,min(5.7vw,10.4vh),112px)}.floor div{grid-template-columns:1.35fr 1fr;padding-block:clamp(12px,2.1vh,28px)}.floor h3{font-size:clamp(23px,min(2.02vw,3.8vh),40px)}#process>.wrap{margin-bottom:clamp(20px,3.6vh,36px)}
+.proof h2{font-size:clamp(50px,min(6.2vw,12vh),120px)!important}.proof>div:first-child>p{font-size:clamp(18px,1.4vw,24px)}
+.out h2{font-size:clamp(40px,min(4.6vw,10vh),88px)}.out p{font-size:clamp(18px,1.36vw,24px)}.no li{font-size:clamp(34px,min(4.4vw,7.6vh),86px);padding:.2em 0}.out{margin-bottom:clamp(18px,3.2vh,34px)}
+.turn h2{font-size:clamp(40px,min(4.4vw,10vh),86px)}
+.asked h2{white-space:nowrap;font-size:clamp(42px,min(4.7vw,10vh),92px)!important}.asked .more p{display:none}.asked .btn2{white-space:nowrap}
+#begin{padding-top:clamp(40px,8vh,84px)}.close h2{font-size:clamp(38px,min(4.1vw,9.4vh),80px)}
+.close h2{font-size:clamp(40px,min(4.8vw,10.2vh),92px)}#begin{padding-top:clamp(40px,9vh,96px)}
+}
+@media(min-width:1024px){
+[data-answer] [data-fact]{font-size:clamp(26px,min(2.5vw,4.9vh),49px)}
+/* people who ask for less motion get the same content laid out in order */
+.still .city .say{position:relative;inset:auto;height:auto;padding:44px 0 10px}.still .facts{padding-block:36px}.still .facts span{font-size:clamp(50px,9vw,176px)}
+.still .caps{position:relative;inset:auto;width:auto;transform:none;visibility:visible;display:grid;grid-template-columns:1fr 1fr;padding-block:40px}.still .caps .fold{grid-template-rows:1fr}.still .caps .cap .fold p{visibility:visible}.still .caps .cap{cursor:default}
+}
+/* short laptops: same compositions, tighter */
+@media(min-width:1024px) and (max-height:770px){
+:root{--air:clamp(34px,6.2vh,48px)}
+.head{margin-bottom:20px}.panes button{min-height:25.5vh;padding:14px 18px}.panes button em{padding:9px 13px}[data-answer]{padding-block:18px;gap:12px}[data-answer] [data-fact]{font-size:clamp(25px,4.7vh,38px)}[data-answer] .mt-7{gap:10px 28px}[data-answer] .mt-7 p{font-size:16.5px;line-height:1.34}
+.floor div{padding-block:9px}.floor{border-bottom-width:6px}.floor b{font-size:clamp(48px,9.4vh,76px)}.floor h3{font-size:clamp(21px,3.5vh,28px)}.floor p{font-size:16.5px;line-height:1.36}.floor u{margin-block:8px}
+.sheet{padding-block:20px}.log>*{padding:6px 0}.proof h3,.proof .disp{font-size:clamp(21px,3.5vh,27px)!important}.proof h3{margin-bottom:10px!important}.proof .disp{margin-top:12px!important}.proof .mb-7{margin-bottom:8px}
+.no li{padding:.16em 0}#begin{padding-top:34px}.close [data-note]{margin:6px 0 8px}#begin footer .wrap{padding-block:14px}
+}
 </style>
 </head>
 <body>
@@ -97,24 +166,26 @@ summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none
     <div class="mt-6 flex flex-wrap gap-3"><a class="btn" href="#begin">Request a Confidential Consultation</a><a class="btn2" href="#services">Explore Our Services</a></div>
   </div></div>
   <h2 class="facts"><span><i>Facts </i></span><span><i>before </i></span><span><i>feelings.</i></span></h2>
-  <article class="cap"><h3>Pre-matrimonial and personal background verification</h3><p class="mt-4 mb-0 max-w-[34em]">Identity, education, employment claims, financial standing, prior marital history, public court records, and community reputation, checked before a major commitment.</p></article>
-  <article class="cap"><h3>Corporate due diligence and fraud investigation</h3><p class="mt-4 mb-0 max-w-[34em]">Executive vetting, vendor integrity and conflict-of-interest checks, internal theft inquiries, IP leakage assessments, and asset verification.</p></article>
-  <article class="cap"><h3>Discreet surveillance and activity verification</h3><p class="mt-4 mb-0 max-w-[34em]">Lawful observation strictly in public spaces, with behavioral pattern logging and timestamped photo and video documentation.</p></article>
-  <article class="cap"><h3>Cyber hygiene, skip tracing and suspect profiling</h3><p class="mt-4 mb-0 max-w-[34em]">Open-source intelligence, digital footprint analysis, and lawful locating of missing persons, witnesses, or absconding debtors.</p></article>
+  <div class="caps">
+  <article class="cap"><h3><button type="button">Pre-matrimonial and personal background verification</button></h3><div class="fold"><p class="mt-4 mb-0 max-w-[34em]">Identity, education, employment claims, financial standing, prior marital history, public court records, and community reputation, checked before a major commitment.</p></div></article>
+  <article class="cap"><h3><button type="button">Corporate due diligence and fraud investigation</button></h3><div class="fold"><p class="mt-4 mb-0 max-w-[34em]">Executive vetting, vendor integrity and conflict-of-interest checks, internal theft inquiries, IP leakage assessments, and asset verification.</p></div></article>
+  <article class="cap"><h3><button type="button">Discreet surveillance and activity verification</button></h3><div class="fold"><p class="mt-4 mb-0 max-w-[34em]">Lawful observation strictly in public spaces, with behavioral pattern logging and timestamped photo and video documentation.</p></div></article>
+  <article class="cap"><h3><button type="button">Cyber hygiene, skip tracing and suspect profiling</button></h3><div class="fold"><p class="mt-4 mb-0 max-w-[34em]">Open-source intelligence, digital footprint analysis, and lawful locating of missing persons, witnesses, or absconding debtors.</p></div></article>
+  </div>
 </div></section>
 
-<section class="bg-plum py-[17vh]"><div class="wrap grid lg:grid-cols-[1.35fr_1fr] gap-10 lg:gap-20 items-end">
-  <h2>We replace guesswork with verified facts.</h2>
+<section class="bg-plum py-[17vh] sec"><div class="wrap claim grid lg:grid-cols-[1.35fr_1fr] gap-10 lg:gap-20 items-end">
+  <h2>We replace guesswork <br class="wide">with verified facts.</h2>
   <div class="text-[clamp(19px,1.5vw,24px)]"><p class="m-0">Drishti is a confidential, ethical private investigation and risk advisory built for high-stakes personal and corporate decisions.</p><p class="mt-5 mb-0">We deliver objective, timestamped, evidence-grade dossiers strictly within Indian law, without intimidation, drama, or hidden risk.</p></div>
 </div></section>
 
-<section class="bg-pine py-[16vh]" data-doubts><div class="wrap"><h2>What is worrying you?</h2><p class="mt-6 mb-10 max-w-[30em] text-[clamp(20px,1.6vw,25px)]">Tap the doubt closest to yours. You will see what we can prove, how, and where we stop.</p></div><div class="wrap grid lg:grid-cols-2 gap-10 lg:gap-16 items-stretch">
+<section class="bg-pine py-[16vh] sec" data-doubts><div class="wrap head"><h2>What is worrying you?</h2><p class="mt-6 mb-10 max-w-[30em] text-[clamp(20px,1.6vw,25px)]">Tap the doubt closest to yours. You will see what we can prove, how, and where we stop.</p></div><div class="wrap pick grid lg:grid-cols-2 gap-10 lg:gap-16 items-stretch">
   <div><div class="panes"><button data-doubt aria-pressed="true">He does not work where he says he does.</button><button data-doubt aria-pressed="false">Someone inside is leaking our pricing.</button><button data-doubt aria-pressed="false">Those late meetings do not add up.</button><button data-doubt aria-pressed="false">He took the money and disappeared.</button></div></div>
   <div data-answer aria-live="polite"><p class="mb-3">What we can establish</p><p class="disp text-[clamp(25px,2.9vw,54px)] leading-[1.05] m-0 lg:min-h-[4.2em]" data-fact data-in>Whether the employer, the role and the dates he gave are true.</p>
     <div class="mt-7 grid gap-4"><div><strong class="text-gold">How</strong><p class="m-0" data-how data-in>Employment and education checks, public records and community references.</p></div><div><strong class="text-gold">Where we stop</strong><p class="m-0" data-not data-in>We will not open private bank or phone records.</p></div><div><strong class="text-gold">Service</strong><p class="m-0" data-to data-in>Background verification</p></div></div></div>
 </div></section>
 
-<section class="pt-[17vh]" id="process"><div class="wrap mb-[9vh]"><h2 class="max-w-[8em]">Five steps, in this order, every time.</h2></div>
+<section class="pt-[17vh] sec" id="process"><div class="wrap mb-[9vh]"><h2 class="max-w-[8em]">Five steps, in this order, every time.</h2></div>
   <div class="floor" data-scene="enter"><b>1</b><div><h3>Encrypted initial briefing</h3><p class="mt-3 mb-0 max-w-[32em]">Tell us what you need to know. A preferred alias is fine at this stage.</p></div><u></u></div>
   <div class="floor" data-scene="enter"><b>2</b><div><h3>Legal and risk screening</h3><p class="mt-3 mb-0 max-w-[32em]">We check your lawful interest and everyone’s safety before anything starts.</p></div><u></u></div>
   <div class="floor" data-scene="enter"><b>3</b><div><h3>Retainer and mutual agreement</h3><p class="mt-3 mb-0 max-w-[32em]">Both sides sign the same confidentiality and liability terms.</p></div><u></u></div>
@@ -122,8 +193,8 @@ summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none
   <div class="floor" data-scene="enter"><b>5</b><div><h3>Evidence-grade final dossier and post-case purge</h3><p class="mt-3 mb-0 max-w-[32em]">You receive the dossier. Raw files are permanently purged 30 days later.</p></div><u></u></div>
 </section>
 
-<section class="bg-green py-[16vh]"><div class="wrap grid lg:grid-cols-[.8fr_1fr] gap-12 lg:gap-20 items-start">
-  <div class="lg:sticky lg:top-32"><h2 class="!text-[clamp(34px,5vw,96px)]">What you hold at the end.</h2><p class="mt-7 max-w-[26em]">Times, places and sources, written so a lawyer can use it. You see what answers your question. Details about other people stay covered.</p></div>
+<section class="bg-green py-[16vh] sec"><div class="wrap proof grid lg:grid-cols-[.8fr_1fr] gap-12 lg:gap-20 items-start">
+  <div class="lg:sticky lg:top-32"><h2 class="less">What you hold at the end.</h2><p class="mt-7 max-w-[26em]">Times, places and sources, written so a lawyer can use it. You see what answers your question. Details about other people stay covered.</p></div>
   <div class="sheet" data-scene="enter">
     <div class="flex flex-wrap justify-between gap-x-6 mb-7"><strong>Final dossier, page 4</strong><span>Specimen, not a real case</span></div>
     <h3 class="mb-7 !text-[clamp(25px,2.6vw,46px)]">Employment claim, field verification</h3>
@@ -132,12 +203,12 @@ summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none
   </div>
 </div></section>
 
-<section class="py-[17vh]" id="limits"><div class="wrap">
-  <h2 class="max-w-[8em]">Lights out on all of this.</h2><p class="mt-7 mb-[8vh] max-w-[32em]">We refuse five things, for any fee. The agreement you sign says so in writing.</p>
+<section class="py-[17vh] sec" id="limits"><div class="wrap">
+  <div class="out"><h2 class="max-w-[8em]">Lights out on all of this.</h2><p class="mt-7 mb-[8vh] max-w-[32em]">We refuse five things, for any fee. The agreement you sign says so in writing.</p></div>
   <ul class="no"><li data-scene="enter">Wiretapping and hacking</li><li data-scene="enter">Stolen call records</li><li data-scene="enter">Hidden GPS trackers</li><li data-scene="enter">Entering private premises</li><li data-scene="enter">Posing as police</li></ul>
 </div></section>
 
-<section class="bg-plum py-[16vh]" data-check data-state="open"><div class="wrap">
+<section class="bg-plum py-[16vh] sec turn" data-check data-state="open"><div class="wrap">
   <h2 class="max-w-[8em]">We also turn some clients down.</h2>
   <div class="grid lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-24 mt-12 items-start">
     <div class="grid gap-8">
@@ -149,7 +220,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none
   </div>
 </div></section>
 
-<section class="bg-pine py-[13vh]"><div class="wrap">
+<section class="bg-pine py-[13vh] sec"><div class="wrap">
   <dl class="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-9 m-0">
     <div class="flex flex-col-reverse justify-end gap-2"><dt>Cases completed</dt><dd class="disp text-[clamp(38px,5.6vw,104px)] leading-none m-0">XXX+</dd></div>
     <div class="flex flex-col-reverse justify-end gap-2"><dt>Individuals and firms served</dt><dd class="disp text-[clamp(38px,5.6vw,104px)] leading-none m-0">XXX+</dd></div>
@@ -158,9 +229,9 @@ summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none
   </dl><p class="mt-9 mb-0 text-[16px]">Placeholder figures, to be confirmed before launch.</p>
 </div></section>
 
-<section class="py-[16vh]" id="questions"><div class="wrap grid lg:grid-cols-[.8fr_1fr] gap-10 lg:gap-20">
-  <h2 class="!text-[clamp(34px,5vw,96px)]">Asked in the first call.</h2>
-  <div>
+<section class="py-[16vh] sec" id="questions"><div class="wrap asked grid lg:grid-cols-[.8fr_1fr] gap-10 lg:gap-20">
+  <div class="top-row"><h2 class="less">Asked in the first call.</h2><div class="more"><p>Is yours not here? Ask us directly. An alias is fine.</p><a class="btn2" href="#begin">Ask in confidence</a></div></div>
+  <div class="qs">
     <details open><summary>Is my identity kept completely confidential?</summary><p class="mt-0 mb-7 max-w-[36em]">Yes. Every initial briefing and active case is protected by mutual non-disclosure obligations. We never disclose client identities to subjects or third parties.</p></details>
     <details><summary>Do you hack phones, trace calls, or enter private homes?</summary><p class="mt-0 mb-7 max-w-[36em]">No. We operate strictly within Indian law. We do not perform illegal wiretapping, hacking, unauthorized GPS tracking, or trespass.</p></details>
     <details><summary>How long does a typical investigation take?</summary><p class="mt-0 mb-7 max-w-[36em]">Turnaround varies by service and complexity, typically communicated clearly in your Case Order after initial risk screening.</p></details>
@@ -170,7 +241,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none
 </main>
 
 <section class="bg-plum pt-[17vh]" id="begin" data-scene="enter">
-  <div class="wrap"><h2 class="max-w-[8em]">Tell us what you need to be sure of.</h2><div class="mt-10"><button class="btn" data-next>Request a Confidential Consultation</button></div><p data-note role="status" class="min-h-[1.6em] mt-5 mb-[7vh]"></p></div>
+  <div class="wrap close"><h2 class="max-w-[8em]">Tell us what you need to be sure of.</h2><div class="mt-10"><button class="btn" data-next>Request a Confidential Consultation</button></div><p data-note role="status" class="min-h-[1.6em] mt-5 mb-[7vh]"></p></div>
   <canvas class="facade" aria-hidden="true"></canvas>
   <footer class="bg-night"><div class="wrap py-8 flex flex-wrap justify-between gap-x-10 gap-y-2 text-[16px]"><span>Drishti Investigation &amp; Risk Advisory, Bengaluru</span><span>Design prototype. Nothing is sent or saved.</span></div></footer>
 </section>
@@ -179,29 +250,41 @@ summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none
 <script>
 {
 const { seg, clamp, still } = Motion, mix = (a, b, t) => a + (b - a) * t, hard = t => t < .5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2;
-const cv = document.querySelector('.city canvas'), city = City.start(cv), say = document.querySelector('.say'), facts = document.querySelector('.facts'), caps = [...document.querySelectorAll('.cap')];
+const cv = document.querySelector('.city canvas'), city = City.start(cv), say = document.querySelector('.say'), facts = document.querySelector('.facts'), caps = [...document.querySelectorAll('.cap')], panel = document.querySelector('.caps'), big = matchMedia('(min-width: 1024px)');
 if (city) {
   const S = city.sites, Q = Math.PI / 4, tilt = .6; let p = 0, k = still ? 1 : 0, mx = 0;
   /* camera stops: position, height of view, turn, tilt, where the subject sits on screen */
-  const stops = () => { const w = cv.clientWidth, h = cv.clientHeight, ph = w <= 820, a = w / h, base = say.offsetTop + say.querySelector('h1').offsetTop, room = (base - 74) / h, view = ph ? Math.max(46 / a, 36 / Math.max(.2, room)) : Math.max(38 / (1 - 74 / h), 77 / a), mid = ph ? 1 - (74 + (base - 74) / 2) / h * 2 : Math.min(.10, .10 - 74 / h + 74 / 900), on = ph ? [0, .42] : [.42, .06];
+  const stops = () => { const w = cv.clientWidth, h = cv.clientHeight, ph = w <= 820, a = w / h, base = say.offsetTop + say.querySelector('h1').offsetTop, room = (base - 74) / h, view = ph ? Math.max(46 / a, 36 / Math.max(.2, room)) : Math.max(38 / (1 - 74 / h), 77 / a), mid = ph ? 1 - (74 + (base - 74) / 2) / h * 2 : Math.min(.10, .10 - 74 / h + 74 / 900), wide = w >= 1024, on = ph ? [0, .42] : wide ? [.43, -.04] : [.42, .06], near = v => wide ? v * Math.max(.86, 1.42 / a) : v;
     return [ { t: [0, 16.8, 0], view, yaw: 0, pitch: 0, shift: ph ? [0, mid] : [.43, mid] }, { t: [18, 6, 2], view: ph ? 92 : 62, yaw: Q, pitch: tilt, shift: [0, ph ? -.2 : 0] }, { t: S.one, view: ph ? 36 : 24, yaw: Q, pitch: tilt, shift: ph ? [.1, -.45] : [.55, -.12] },
-      { t: S.home, view: ph ? 54 : 25, yaw: Q, pitch: tilt, shift: on }, { t: S.office, view: ph ? 62 : 36, yaw: Q, pitch: tilt, shift: on }, { t: S.street, view: ph ? 46 : 23, yaw: Q, pitch: tilt, shift: on }, { t: S.trail, view: ph ? 66 : 31, yaw: Q, pitch: tilt, shift: on } ]; };
+      { t: S.home, view: ph ? 54 : near(25), yaw: Q, pitch: tilt, shift: on }, { t: S.office, view: ph ? 62 : near(36), yaw: Q, pitch: tilt, shift: on }, { t: S.street, view: ph ? 46 : near(23), yaw: Q, pitch: tilt, shift: on }, { t: S.trail, view: ph ? 66 : near(31), yaw: Q, pitch: tilt, shift: on } ]; };
   const marks = [0, .15, .31, .46, .61, .76, .91], soft = t => t * t * t * (t * (t * 6 - 15) + 10);
   /* one continuous path through every stop: the camera slows near each scene but never jerks */
   const curve = (a, b, c, d, t) => .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
   const show = () => { const K = stops(); let i = 0; while (i < 5 && p > marks[i + 1]) i++; const g = seg(p, marks[i], marks[i + 1]), f = mix(g, soft(g), .80), A = K[Math.max(0, i - 1)], B = K[i], C = K[i + 1], D = K[Math.min(6, i + 2)], L = k => B[k].map((v, n) => curve(A[k][n], v, C[k][n], D[k][n], f)), view = B.view * (C.view / B.view) ** f, yaw = mix(B.yaw, C.yaw, f);
     const out = soft(seg(p, .02, .15)), dark = soft(seg(p, .17, .275)), back = soft(seg(p, .385, .47)), rise = soft(seg(p, .015, .15));
-    city.set({ t: L('t'), view, yaw: yaw + mx * .05 * (1 - seg(p, 0, .15)), pitch: mix(B.pitch, C.pitch, f), shift: L('shift'), rise, lights: [k * (1 - out), (.42 * out * (1 - dark) + .30 * back) * k, 0, seg(p, .22, .29) * (1 - seg(p, .40, .46))], scenes: [soft(seg(p, .39, .455)), soft(seg(p, .545, .62)), soft(seg(p, .69, .75)), seg(p, .85, .985)] });
-    const o = soft(seg(p, .008, .07)); say.style.transform = `translateY(${-o * 60}px)`; say.style.opacity = 1 - o; say.style.visibility = o === 1 ? 'hidden' : ''; facts.classList.toggle('on', p > .22 && p < .405); caps.forEach((c, n) => c.classList.toggle('on', p > marks[n + 3] - .05 && p < (n < 3 ? marks[n + 3] + .095 : 2))); };
+    city.set({ t: L('t'), view: big.matches && i >= 3 ? view * (1 + .75 * Math.sin(Math.PI * f) ** 2) : view, yaw: yaw + mx * .05 * (1 - seg(p, 0, .15)), pitch: mix(B.pitch, C.pitch, f), shift: L('shift'), rise, lights: [k * (1 - out), (.42 * out * (1 - dark) + .30 * back) * k, 0, seg(p, .22, .29) * (1 - seg(p, .40, .46))], scenes: [soft(seg(p, .39, .455)), soft(seg(p, .545, .62)), soft(seg(p, .69, .75)), seg(p, .85, .985)] });
+    const o = soft(seg(p, .008, .07)); say.style.transform = `translateY(${-o * 60}px)`; say.style.opacity = 1 - o; say.style.visibility = o === 1 ? 'hidden' : ''; facts.classList.toggle('on', p > .22 && p < .405); panel.classList.toggle('on', p > marks[3] - .055);
+    if (big.matches) { const live = p < .535 ? 0 : p < .685 ? 1 : p < .835 ? 2 : 3; caps.forEach((c, n) => { c.classList.toggle('on', n === live); c.querySelector('button').setAttribute('aria-expanded', n === live); }); }
+    else caps.forEach((c, n) => c.classList.toggle('on', p > marks[n + 3] - .05 && p < (n < 3 ? marks[n + 3] + .095 : 2))); };
+  if (big.matches) document.querySelectorAll('.qs details')[1].open = true;
+  /* the directory is also a control: choosing a service moves the camera there */
+  caps.forEach((c, n) => c.addEventListener('click', () => { if (still || !big.matches) return; const sec = document.querySelector('#city'); scrollTo({ top: sec.offsetTop + (marks[n + 3] + (n === 3 ? .075 : .02)) * (sec.offsetHeight - sec.querySelector('.stage').offsetHeight), behavior: 'smooth' }); }));
   if (still) { show(); } else { let to = 0, wantX = 0, t0, last, on = false; const step = t => { const dt = Math.min(50, t - (last ?? t - 16)); last = t; t0 ??= t; k = clamp((t - t0) / 2400); const e = 1 - Math.exp(-dt / 190); p += (to - p) * e; mx += (wantX - mx) * e; const busy = k < 1 || Math.abs(to - p) > .00008 || Math.abs(wantX - mx) > .002; if (!busy) p = to; show(); on = busy; if (busy) requestAnimationFrame(step); else last = undefined; }, go = () => { if (!on) { on = true; requestAnimationFrame(step); } };
     const sec = document.querySelector('#city'), stage = sec.querySelector('.stage'), read = () => { const r = sec.getBoundingClientRect(); to = clamp(-r.top / (r.height - stage.offsetHeight)); go(); }; addEventListener('scroll', read, { passive: true }); addEventListener('resize', read); read(); addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && scrollY < innerHeight) { wantX = e.clientX / innerWidth - .5; go(); } }, { passive: true }); }
   new ResizeObserver(show).observe(cv); new ResizeObserver(show).observe(say); document.fonts.ready.then(show);
 }
-/* closing wall: the windows spell the name */
-{ const f = document.querySelector('.facade'), x = f.getContext('2d'); let map = [], N = 0, M = 0, p = 0, cell = 0;
-  const paint = () => { const w = f.clientWidth, d = Math.min(devicePixelRatio || 1, 2); if (!w) return; N = w < 820 ? 66 : 76; cell = w / N; M = Math.round(N * (w < 820 ? .38 : .27)); f.style.height = M * cell + 'px'; f.width = w * d; f.height = M * cell * d; const t = document.createElement('canvas'); t.width = N * 6; t.height = M * 6; const y = t.getContext('2d', { willReadFrequently: true }), s = t.width * .92 / 1424; y.setTransform(s, 0, 0, s, t.width * .04 - 312 * s, t.height / 2 - 1472 * s); y.fill(new Path2D(LOGO.word), 'evenodd'); const q = y.getImageData(0, 0, t.width, t.height).data; map = []; let r = 11; for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) { let a = 0; for (const [u, v] of [[1, 1], [4, 1], [1, 4], [4, 4]]) a += q[((j * 6 + v) * t.width + i * 6 + u) * 4 + 3]; r = (r * 16807) % 2147483647; map.push([i, j, a > 400, r / 2147483647]); } draw(); };
-  const draw = () => { const d = f.width / f.clientWidth; x.setTransform(d, 0, 0, d, 0, 0); x.fillStyle = '#2C1240'; x.fillRect(0, 0, 9999, 9999); for (const [i, j, a, r] of map) { const v = a ? clamp((p * 1.25 - i / N * .8 - r * .2) * 5) : 0; x.globalAlpha = 1; x.shadowBlur = 0; x.fillStyle = '#1D0A2A'; x.fillRect((i + .13) * cell, (j + .15) * cell, cell * .74, cell * .72); if (v) { x.globalAlpha = v; x.shadowColor = '#F0B94A'; x.shadowBlur = cell * .9 * d; x.fillStyle = r > .7 ? '#F3D27A' : '#E3B441'; x.fillRect((i + .13) * cell, (j + .15) * cell, cell * .74, cell * .72); x.globalAlpha = 1; x.shadowBlur = 0; } } };
-  new ResizeObserver(paint).observe(f.parentElement); const w = () => { const r = f.getBoundingClientRect(), v = innerHeight, g = still ? 1 : clamp((v * .98 - r.top) / (v * .36)); if (g !== p) { p = g; draw(); } }; addEventListener('scroll', w, { passive: true }); paint(); w(); }
+/* closing wall: the windows spell the name. Each letter is drawn window by window,
+   the lights start once when the wall comes into view, and they stay on. */
+{ const D = ['#######.. .##...##. .##....## .##....## .##....## .##....## .##....## .##....## .##....## .##....## .##....## .##...##. #######..', '#######... .##...##.. .##....##. .##....##. .##....##. .##...##.. .######... .##.##.... .##..##... .##..##... .##...##.. .##...##.. ####...###', '#### .##. .##. .##. .##. .##. .##. .##. .##. .##. .##. .##. ####', '..####.# .##..### ##....## ##.....# ###..... .####... ..####.. ...####. .....### #.....## ##....## ###..##. #.####..', '####..#### .##....##. .##....##. .##....##. .##....##. .##....##. .########. .##....##. .##....##. .##....##. .##....##. .##....##. ####..####', '########## ##..##..## #...##...# ....##.... ....##.... ....##.... ....##.... ....##.... ....##.... ....##.... ....##.... ....##.... ...####...'].map(g => g.split(' ')), NAME = [D[0], D[1], D[2], D[3], D[4], D[5], D[2]], WIDE = NAME.reduce((n, g) => n + g[0].length + 2, -2);
+  const f = document.querySelector('.facade'), x = f.getContext('2d'); let map = [], cell = 0, base = null, t0 = 0, done = still; const TIME = 1700, LAMP = 260;
+  const paint = () => { const w = f.clientWidth, d = Math.min(devicePixelRatio || 1, 2); if (!w) return; const ph = w < 820, side = ph ? 2 : 5, top = ph ? 5 : innerHeight < 720 ? 2 : 3, N = WIDE + side * 2, M = 13 + top * 2; cell = w / N; f.style.height = M * cell + 'px'; f.width = Math.round(w * d); f.height = Math.round(M * cell * d);
+    const lit = new Set(); let at = side; for (const g of NAME) { g.forEach((row, j) => [...row].forEach((c, i) => { if (c === '#') lit.add((at + i) + ',' + (top + j)); })); at += g[0].length + 2; }
+    map = []; let r = 11; for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) { r = (r * 16807) % 2147483647; const q = r / 2147483647; map.push([i, j, lit.has(i + ',' + j), q, (i / N * .82 + q * .18) * (TIME - LAMP)]); }
+    base = document.createElement('canvas'); base.width = f.width; base.height = f.height; const y = base.getContext('2d'); y.scale(d, d); y.fillStyle = '#2C1240'; y.fillRect(0, 0, w, M * cell + 1); y.fillStyle = '#1D0A2A'; for (const [i, j] of map) y.fillRect((i + .13) * cell, (j + .15) * cell, cell * .74, cell * .72); draw(done ? 1e9 : t0 ? performance.now() - t0 : -1); };
+  const draw = t => { const d = f.width / f.clientWidth; x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(base, 0, 0); if (t < 0) return; x.setTransform(d, 0, 0, d, 0, 0); x.shadowColor = '#F0B94A'; x.shadowBlur = cell * .9 * d; for (const [i, j, a, r, s] of map) if (a) { const v = clamp((t - s) / LAMP); if (!v) continue; x.globalAlpha = v; x.fillStyle = r > .7 ? '#F3D27A' : '#E3B441'; x.fillRect((i + .13) * cell, (j + .15) * cell, cell * .74, cell * .72); } x.globalAlpha = 1; x.shadowBlur = 0; };
+  const run = now => { const t = now - t0; draw(t); if (t < TIME + 60) requestAnimationFrame(run); else { done = true; draw(1e9); } };
+  new ResizeObserver(paint).observe(f.parentElement); paint();
+  if (!still) new IntersectionObserver((e, o) => { if (e.at(-1).isIntersecting) { o.disconnect(); requestAnimationFrame(n => { t0 = n; run(n); }); } }, { threshold: .35 }).observe(f); }
 }
 </script>
 </body>
