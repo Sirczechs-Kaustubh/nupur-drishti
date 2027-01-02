@@ -42,4 +42,14 @@ const DOUBTS = [
     if (ask.message.value === started) ask.message.value = started = `I would like to ask about the ${a.dataset.service}.\n`;
   }));
   ask.addEventListener('submit', e => { e.preventDefault(); note.textContent = 'This is a design preview, so nothing was sent.'; });
+  /* the record: build the windows, then light them once when they come into view */
+  document.querySelectorAll('.rec > div').forEach(box => {
+    const kind = ['wall', 'blinds', 'nights'].find(k => k in box.dataset), n = +box.dataset[kind], win = box.querySelector('.r-win'), num = box.querySelector('[data-to]'), to = +num.dataset.to;
+    if (kind !== 'wall') win.style.setProperty('--n', n);
+    let r = 7; const rand = () => (r = r * 16807 % 2147483647) / 2147483647; rand();
+    for (let i = 0; i < n; i++) { const w = document.createElement('i'), q = rand(); if (kind === 'wall' && q > .8) w.className = 'w'; w.style.setProperty('--d', (kind === 'wall' ? (i / n * .55 + q * .45) * 1500 : i * 130) + 'ms'); win.append(w); }
+    if (Motion.still) { box.classList.add('on'); return; }
+    num.textContent = 0;
+    new IntersectionObserver((e, o) => { if (!e[e.length - 1].isIntersecting) return; o.disconnect(); box.classList.add('on'); let t0; const run = t => { t0 = t0 || t; const p = Math.min(1, (t - t0) / (kind === 'wall' ? 1800 : 1200)); num.textContent = Math.round(to * p); if (p < 1) requestAnimationFrame(run); }; requestAnimationFrame(run); }, { threshold: .35 }).observe(box);
+  });
 })();
