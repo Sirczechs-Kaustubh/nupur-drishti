@@ -1,9 +1,9 @@
 /* The two small working parts every design shares: the doubt picker and the case check. */
 const DOUBTS = [
-  { say: 'He does not work where he says he does.', fact: 'Whether the employer, the role and the dates he gave are true.', how: 'Employment and education checks, public records and community references.', not: 'We will not open private bank or phone records.', to: 'Background verification' },
-  { say: 'Someone inside is leaking our pricing.', fact: 'Who had access, what left the company and when.', how: 'A review of logs, emails and records your company lawfully holds.', not: 'We will not break into anyone’s private accounts.', to: 'Corporate due diligence' },
-  { say: 'Those late meetings do not add up.', fact: 'Where the person goes in public, with times and photographs.', how: 'Observation from public places only, logged as it happens.', not: 'We will not enter private premises or track a phone.', to: 'Discreet surveillance' },
-  { say: 'He took the money and disappeared.', fact: 'Whether he can be lawfully located, so legal notice can reach him.', how: 'Open sources, last known addresses and existing case papers.', not: 'We will not find someone for a person who means them harm.', to: 'Skip tracing' }
+  { say: 'He does not work where he says he does.', fact: 'Whether his name, his job and his single status are true.', how: 'Identity and employment checks, and public records.', not: 'We will not open private messages, bank or phone records.', to: 'Dating Safety Check' },
+  { say: 'Their family’s story keeps changing.', fact: 'Whether the career, education and family background you were told hold up.', how: 'Career and education checks, family background and public court records.', not: 'We will not open private bank records.', to: 'Pre-Marriage Check' },
+  { say: 'Those late meetings do not add up.', fact: 'Where the person goes in public, with times and photographs.', how: 'Observation from public places only, logged as it happens.', not: 'We will not enter private premises or track a phone.', to: 'Marriage Loyalty Check' },
+  { say: 'I worry about my child at the other house.', fact: 'What the living conditions and the care are like, set down as facts.', how: 'Lawful, factual notes, written so a family lawyer can review them.', not: 'We will not enter the home or approach your child.', to: 'Child & Home Safety Check' }
 ];
 (() => {
   const pick = document.querySelector('[data-doubts]');
@@ -36,7 +36,10 @@ const DOUBTS = [
       q.querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o === b)); paint();
     }));
   }
-  document.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => {
-    document.querySelector('[data-note]').textContent = 'The intake form comes in the next stage. Nothing was sent.';
+  /* contact form: choosing a service starts the message for the visitor */
+  const ask = document.querySelector('[data-ask]'), note = ask.querySelector('[data-note]'); let started = '';
+  document.querySelectorAll('[data-service]').forEach(a => a.addEventListener('click', () => {
+    if (ask.message.value === started) ask.message.value = started = `I would like to ask about the ${a.dataset.service}.\n`;
   }));
+  ask.addEventListener('submit', e => { e.preventDefault(); note.textContent = 'This is a design preview, so nothing was sent.'; });
 })();
