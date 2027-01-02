@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in | Drishti</title>
+<meta name="robots" content="noindex">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"></script>
+<script>
+/* older.css stands in for Tailwind on TV browsers that cannot read it; "tv" makes the text larger */
+{ const old = !window.CSSLayerBlockRule || /[?&]old\b/.test(location.search), root = document.documentElement;
+  if (old) document.write('<link rel="stylesheet" href="older.css?v=12">');
+  if (/SMART-?TV|Tizen.*TV|Web0S|WebOS|BRAVIA|Android TV|GoogleTV|AFT[A-Z]|HbbTV|NetCast|VIDAA|CrKey/i.test(navigator.userAgent) || /[?&]tv\b/.test(location.search)) root.classList.add('tv'); }
+</script>
+<link rel="stylesheet" href="scale.css?v=12">
+<link rel="stylesheet" href="app.css?v=12">
+</head>
+<body>
+<header class="top"><a href="index.html" aria-label="Drishti, main page"><svg data-logo="word" aria-hidden="true"></svg></a><a class="leave" href="https://www.google.com" rel="noreferrer">Quick Exit</a></header>
+<div class="door"><div class="scene"><canvas aria-hidden="true"></canvas></div>
+<main>
+  <section data-form="login"><h1>Log in</h1><p class="soft mt-2">See your cases, reports and payments.</p>
+    <form class="fields" data-own data-next="portal.html"><label>Email<input id="in-email" type="email" autocomplete="off"></label><label>Password<input id="in-pass" type="password" autocomplete="off"></label><button class="btn">Log in</button></form>
+    <p class="mt-6">New here? <a href="#register">Create an account</a></p></section>
+  <section data-form="register" hidden style="margin-top:0"><h1>Open a confidential case</h1><p class="soft mt-2">Any email works. No phone number needed.</p>
+    <form class="fields" data-own data-next="portal.html#new"><label>Email<input id="up-email" type="email" autocomplete="off"></label><label>Password<input id="up-pass" type="password" autocomplete="off"></label><label>Alias <span>(optional)</span><input id="up-name" autocomplete="off"></label><button class="btn">Create account</button></form>
+    <p class="mt-6">Already registered? <a href="#login">Log in</a></p></section>
+  <div class="acts"><p class="soft w-full">Design preview. Leave the boxes empty and look around:</p><a class="btn2" href="portal.html">Client view</a><a class="btn2" href="admin.html">Admin view</a></div>
+</main></div><p id="note" role="status"></p>
+<script src="logo.js?v=12"></script><script src="city.js?v=12"></script><script src="app.js?v=12"></script>
+<script>
+const swap = () => { const up = location.hash === '#register'; $$('[data-form]').forEach(s => s.hidden = (s.dataset.form === 'register') !== up); document.title = (up ? 'Create an account' : 'Log in') + ' | Drishti'; };
+addEventListener('hashchange', swap); swap();
+$$('[data-next]').forEach(f => f.addEventListener('submit', () => { location.href = f.dataset.next; }));
+Scene($('canvas')).show('logo');
+</script>
+</body>
+</html>

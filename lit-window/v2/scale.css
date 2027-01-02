@@ -1,0 +1,9 @@
+/* One scale for every page. Change a value here and the whole site follows.
+   Type: 16px base, each step 1.2 times the last (the minor third). Line heights sit on a 4px grid.
+   Space: an 8-point grid with 4 and 12 as half steps. Names are the size in px at normal zoom.
+   A pair such as --s24-48 is the phone and tablet value, then the laptop and larger value. */
+:root{--t1:0.8333rem;--l1:1.25rem;--t2:1rem;--l2:1.5rem;--t3:1.2rem;--l3:1.75rem;--t4:1.44rem;--l4:2rem;--t5:1.728rem;--l5:2.25rem;--t6:2.0736rem;--l6:2.75rem;--t7:2.4883rem;--l7:3.25rem;--t8:2.986rem;--l8:3.75rem;--t9:3.5832rem;--l9:4.5rem;--t10:4.2998rem;--l10:5.5rem;--read:1.75rem;
+--s4:0.25rem;--s8:0.5rem;--s12:0.75rem;--s16:1rem;--s24:1.5rem;--s32:2rem;--s48:3rem;--s64:4rem;--s96:6rem;
+--s12-24:var(--s12);--s16-24:var(--s16);--s16-32:var(--s16);--s24-32:var(--s24);--s24-48:var(--s24);--s24-64:var(--s24);--s32-48:var(--s32);--s32-64:var(--s32);--s32-96:var(--s32);--s48-64:var(--s48);--s64-96:var(--s64);
+--t1-2:var(--t1);--l1-2:var(--l1);--t5-6:var(--t5);--l5-6:var(--l5);--t6-8:var(--t6);--l6-8:var(--l6);--t7-9:var(--t7);--l7-9:var(--l7);--t7-10:var(--t7);--l7-10:var(--l7);}
+@media(min-width:1024px){:root{--s12-24:var(--s24);--s16-24:var(--s24);--s16-32:var(--s32);--s24-32:var(--s32);--s24-48:var(--s48);--s24-64:var(--s64);--s32-48:var(--s48);--s32-64:var(--s64);--s32-96:var(--s96);--s48-64:var(--s64);--s64-96:var(--s96);--t1-2:var(--t2);--l1-2:var(--l2);--t5-6:var(--t6);--l5-6:var(--l6);--t6-8:var(--t8);--l6-8:var(--l8);--t7-9:var(--t9);--l7-9:var(--l9);--t7-10:var(--t10);--l7-10:var(--l10);}}

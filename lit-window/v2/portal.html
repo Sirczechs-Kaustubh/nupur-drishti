@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drishti</title>
+<meta name="robots" content="noindex">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"></script>
+<script>
+/* older.css stands in for Tailwind on TV browsers that cannot read it; "tv" makes the text larger */
+{ const old = !window.CSSLayerBlockRule || /[?&]old\b/.test(location.search), root = document.documentElement;
+  if (old) document.write('<link rel="stylesheet" href="older.css?v=12">');
+  if (/SMART-?TV|Tizen.*TV|Web0S|WebOS|BRAVIA|Android TV|GoogleTV|AFT[A-Z]|HbbTV|NetCast|VIDAA|CrKey/i.test(navigator.userAgent) || /[?&]tv\b/.test(location.search)) root.classList.add('tv'); }
+</script>
+<link rel="stylesheet" href="scale.css?v=12">
+<link rel="stylesheet" href="app.css?v=12">
+</head>
+<body>
+<header class="top"><a href="index.html" aria-label="Drishti, main page"><svg data-logo="word" aria-hidden="true"></svg></a><span class="who">Client portal</span><a class="leave" href="https://www.google.com" rel="noreferrer">Quick Exit</a></header>
+<div class="frame">
+<aside class="side"><nav aria-label="Client portal"><a href="#home">Home</a><a href="#cases">My cases</a><a href="#new">New case</a><a href="#vault">Vault and payments</a><hr><a href="#profile">Profile</a><a href="#faq">FAQ and about</a><a href="#support">Support</a><a href="login.html">Log out</a></nav><div class="demo"><p>Design preview with sample data.</p><a href="index.html">Main page</a><a href="admin.html">Admin view</a></div></aside>
+<div>
+<main tabindex="-1"></main>
+<div id="survey" class="survey" data-other tabindex="-1" role="main" hidden>
+  <div class="scene"><canvas aria-hidden="true"></canvas><div><p class="name"></p><p class="soft"></p><p class="keep"><strong></strong></p></div></div>
+  <form class="ask" data-own novalidate><ol class="steps"></ol><div data-body></div><div class="acts"></div></form>
+</div>
+</div></div>
+<nav class="tabs" aria-label="Main screens"></nav><p id="note" role="status"></p>
+<script src="logo.js?v=12"></script><script src="city.js?v=12"></script><script src="app.js?v=12"></script><script src="portal.js?v=12"></script>
+</body>
+</html>

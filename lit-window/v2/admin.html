@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drishti admin</title>
+<meta name="robots" content="noindex">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"></script>
+<script>
+/* older.css stands in for Tailwind on TV browsers that cannot read it; "tv" makes the text larger */
+{ const old = !window.CSSLayerBlockRule || /[?&]old\b/.test(location.search), root = document.documentElement;
+  if (old) document.write('<link rel="stylesheet" href="older.css?v=12">');
+  if (/SMART-?TV|Tizen.*TV|Web0S|WebOS|BRAVIA|Android TV|GoogleTV|AFT[A-Z]|HbbTV|NetCast|VIDAA|CrKey/i.test(navigator.userAgent) || /[?&]tv\b/.test(location.search)) root.classList.add('tv'); }
+</script>
+<link rel="stylesheet" href="scale.css?v=12">
+<link rel="stylesheet" href="app.css?v=12">
+</head>
+<body>
+<header class="top"><a href="index.html" aria-label="Drishti, main page"><svg data-logo="word" aria-hidden="true"></svg></a><span class="who">Admin</span><a class="leave" href="https://www.google.com" rel="noreferrer">Quick Exit</a></header>
+<div class="frame">
+<aside class="side"><nav aria-label="Admin"><a href="#today">Today</a><a href="#cases">Cases</a><a href="#clients">Clients</a><a href="#inbox">Inbox <b aria-label="2 need a reply">2</b></a><a href="#pricing">Pricing</a><hr><a href="login.html">Log out</a></nav><div class="demo"><p>Design preview with sample data.</p><a href="index.html">Main page</a><a href="portal.html">Client view</a></div></aside>
+<main tabindex="-1"></main></div>
+<nav class="tabs" aria-label="Main screens"></nav><p id="note" role="status"></p>
+<script src="logo.js?v=12"></script><script src="app.js?v=12"></script><script src="admin.js?v=12"></script>
+</body>
+</html>

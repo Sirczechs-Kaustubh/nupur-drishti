@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drishti: The Lit Window</title>
+<meta name="robots" content="noindex">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"></script>
+<script>
+/* Smart TV browsers are often years old. Tailwind 4 needs cascade layers, so browsers without them get older.css:
+   the same classes as plain CSS. If you add a new Tailwind class to this page, add it there too. */
+{ const old = !window.CSSLayerBlockRule || /[?&]old\b/.test(location.search), root = document.documentElement;
+  if (old) document.write('<link rel="stylesheet" href="older.css?v=12">');
+  if (/SMART-?TV|Tizen.*TV|Web0S|WebOS|BRAVIA|Android TV|GoogleTV|AFT[A-Z]|HbbTV|NetCast|VIDAA|CrKey/i.test(navigator.userAgent) || /[?&]tv\b/.test(location.search)) root.classList.add('tv'); }
+</script>
+<style type="text/tailwindcss">
+@theme { --color-night:#170A20; --color-plum:#2C1240; --color-violet:#472058; --color-pine:#0C4540; --color-green:#14584F; --color-gold:#D2AB34; }
+</style>
+<link rel="stylesheet" href="scale.css?v=12">
+<style id="own">
+/* Cormorant Garamond draws small for its size, so size-adjust scales it up everywhere at once */
+@font-face{font-family:'Cormorant Garamond';src:url(cormorant.woff2) format('woff2');font-weight:300 700;size-adjust:125%;font-display:swap}
+@font-face{font-family:Inter;src:url(inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(inter-rupee.woff2) format('woff2');font-weight:100 900;unicode-range:U+20B9;font-display:swap}
+/* sizes are in rem from one base. Past 1920 x 1080 the base grows with the screen; TVs, read from across a room, get a larger one. */
+html{font-size:max(100%,min(.8333vw,1.4815vh));background:#170A20;color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:4rem;overflow-x:clip}.tv{font-size:max(100%,min(1.0417vw,1.852vh))}
+:root{--h:1vh;--night:#170A20;--deep:#0F0516;--plum:#2C1240;--violet:#472058;--line:#54306A;--edge:#9C82AD;--pine:#0C4540;--gold:#F0C45A;--soft:#D3C5DD;--pad:max(var(--s24-48),calc((100vw - 72rem)/2));--gap:var(--s64-96)}
+@supports(height:1svh){:root{--h:1svh}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:#fff;font:400 var(--t2)/var(--l2) Inter,'Segoe UI',sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-variant-numeric:lining-nums;letter-spacing:-.006em;text-wrap:balance}
+h1{font-size:var(--t6-8);line-height:var(--l6-8)}h2{font-size:var(--t5-6);line-height:var(--l5-6)}h3{font-size:var(--t3);line-height:var(--l3)}
+p{text-wrap:pretty;line-height:var(--read)}a{color:inherit;text-underline-offset:.28em}.soft{color:var(--soft)}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wrap{padding-inline:var(--pad)}.sec{padding-block:var(--gap)}.sec>.wrap>h2+p,.lead{color:var(--soft);max-width:36rem;margin-top:var(--s12)}
+.btn,.btn2{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:var(--s8) var(--s24);border:2px solid #fff;background:#fff;color:var(--night);font:600 var(--t2)/var(--l2) Inter,sans-serif;text-decoration:none;text-align:center;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.btn2{background:transparent;color:#fff;border-color:var(--edge)}
+@media(hover:hover){.btn:hover{background:transparent;color:#fff}.btn2:hover{border-color:#fff}}
+/* header */
+/* FE, not fully solid: some browsers misplace the city picture when a solid bar covers it */
+.top{position:fixed;inset:0 0 auto;z-index:30;background:#170A20FE;border-bottom:1px solid var(--line)}.top .in{display:flex;align-items:center;gap:var(--s12-24);height:4rem;padding-inline:var(--pad);font-size:var(--t2);line-height:var(--l2)}
+.top svg{height:1.5rem;fill:#D2AB34;display:block}.top nav{display:flex;gap:var(--s16-24);margin-left:auto;white-space:nowrap}.top nav a{text-decoration:none;padding:var(--s8) 0;color:var(--soft)}.top nav .login{color:#fff;font-weight:600}@media(hover:hover){.top nav a:hover{color:#fff}}
+.leave{background:#fff;color:var(--night);padding:var(--s8) var(--s16);font-weight:600;font-size:var(--t2);line-height:var(--l2);text-decoration:none;white-space:nowrap}.open{display:none}
+@media(max-width:1023px){.open{display:block;margin-left:auto;background:none;border:0;color:#fff;font:600 var(--t2)/var(--l2) Inter,sans-serif;padding:var(--s12) var(--s8);cursor:pointer}.top nav{display:none;position:fixed;inset:4rem 0 0;background:var(--night);flex-direction:column;gap:0;padding:var(--s16) var(--s24-64) var(--s32);overflow:auto}.menu .top nav{display:flex}.top nav a{font-size:var(--t3);line-height:var(--l3);padding:var(--s16) 0;border-bottom:1px solid var(--line);color:#fff}.menu{overflow:hidden}}
+@media(max-width:359px){.top svg{height:1rem}.top .in{gap:var(--s8);padding-inline:var(--s16)}.leave{padding:var(--s8) var(--s12);font-size:var(--t1);line-height:var(--l1)}}
+/* the city: the camera leaves the logo tower, finds one lit window, then visits a scene for each service */
+.city{height:900vh;position:relative}.city .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;--bar:0px}@supports(height:1svh){.city .stage{--bar:calc(100lvh - 100svh)}}
+.city canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.city .stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 95% at 55% 45%,transparent 55%,#0B021299 100%)}
+.say{position:absolute;inset:4rem 0 var(--bar);z-index:2;display:flex;align-items:center}.say .wrap{width:100%}.say h1{max-width:8em}.say .acts{display:flex;flex-wrap:wrap;gap:var(--s12);margin-top:var(--s32)}
+.vows{list-style:none;margin:var(--s16) 0 0;padding:0;display:grid;grid-template-columns:auto auto;justify-content:start;gap:var(--s8) var(--s32);color:var(--soft)}.vows li{display:flex;align-items:center;gap:var(--s8);white-space:nowrap}.vows li::before{content:"";flex:none;width:0.5rem;height:0.75rem;background:var(--gold)}
+.facts{position:absolute;inset:4rem 0 var(--bar);z-index:2;display:grid;align-content:center;padding-inline:var(--pad);font-size:var(--t7-10);line-height:var(--l7-10);pointer-events:none}.facts span{display:block;overflow:hidden;padding-bottom:.28em;margin-bottom:-.28em}.facts i{display:block;font-style:normal;transform:translateY(135%);transition:transform .9s cubic-bezier(.2,.75,.2,1)}.facts.on i{transform:none}.facts.on span:nth-child(2) i{transition-delay:.14s}.facts.on span:nth-child(3) i{transition-delay:.28s}
+.tour{position:absolute;left:var(--pad);bottom:calc(var(--bar) + var(--s96));z-index:2;width:max-content;max-width:calc(100vw - 2*var(--pad));background:var(--pine);padding:var(--s24) var(--s32) var(--s24);opacity:0;transform:translateY(1rem);transition:opacity .5s,transform .7s cubic-bezier(.2,.75,.2,1)}.tour.on{opacity:1;transform:none}.tour div{display:flex;gap:var(--s8);margin-bottom:var(--s16)}.tour i{width:1rem;height:1rem;background:#1F625B;transition:background .5s}.tour i.on{background:var(--gold)}.tour section{display:grid}.tour p{grid-area:1/1;margin:0;opacity:0;transition:opacity .35s}.tour p.on{opacity:1;transition:opacity .5s .25s}.tour b{display:block;white-space:nowrap;font:700 var(--t4)/var(--l4) 'Cormorant Garamond',Georgia,serif}.tour span{color:var(--gold);font-weight:500;white-space:nowrap;font-size:var(--t2);line-height:var(--l2)}
+@media(max-width:820px),(max-aspect-ratio:1/1){.say{inset:auto 0 var(--bar);padding-bottom:var(--s24)}.say h1{font-size:var(--t6-8);line-height:var(--l6-8)}.vows{font-size:var(--t1-2);line-height:var(--l1-2);gap:var(--s4) var(--s16-32)}.say .acts>*{flex:1 1 15rem}.facts{align-content:start;padding-top:var(--s32);font-size:var(--t7-10);line-height:var(--l7-10)}.tour{bottom:calc(var(--bar) + var(--s16));padding:var(--s16)}}
+@media(max-width:559px){.tour b{font-size:var(--t3);line-height:var(--l3)}}
+@media(max-width:359px){.vows{font-size:var(--t1);line-height:var(--l1);column-gap:var(--s12)}.vows li{gap:var(--s4)}.tour b{font-size:var(--t2);line-height:var(--l2)}.tour span{font-size:var(--t1);line-height:var(--l1)}}
+@media(max-width:319px){.vows{grid-template-columns:auto}.tour b,.tour span{white-space:normal}}
+@media(max-height:480px){.tour{bottom:calc(var(--bar) + var(--s16));padding:var(--s16) var(--s16)}.tour b{font-size:var(--t3);line-height:var(--l3)}.tour div{margin-bottom:var(--s8)}.tour span{font-size:var(--t2);line-height:var(--l2)}.facts{font-size:var(--t7);line-height:var(--l7)}}
+@media(max-width:820px) and (max-height:600px){.say .btn2{display:none}}
+@media(min-width:600px) and (max-height:480px){.say{inset:4rem 0 var(--bar);align-items:center;padding:0}.say h1{font-size:var(--t5);line-height:var(--l5)}.say .acts{margin-top:var(--s16);flex-wrap:nowrap;max-width:26rem}.say .acts>*{flex:0 1 auto;min-height:2.75rem;padding-inline:var(--s16);font-size:var(--t2);line-height:var(--l2)}.vows{font-size:var(--t2);line-height:var(--l2);margin-top:var(--s12)}.say .btn2{display:inline-flex}}
+.still .city{height:auto}.still .city .stage{height:auto}.still .city canvas,.still .say,.still .facts{position:relative;inset:auto}.still canvas{height:70vh}.still .say{padding-block:var(--s48) var(--s16)}.still .facts{padding-block:var(--s24) var(--s48)}.still .facts i{transform:none}.still .tour{display:none}.flat .city canvas{height:55vh}
+/* services: a picture and its facts, twice across and twice down */
+#services{padding-top:var(--s48)}.services{display:grid;grid-auto-rows:1fr;grid-template-columns:1fr 1fr;gap:var(--s16-24);margin-top:var(--s24-32)}
+.service{position:relative;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr);background:var(--plum);box-shadow:0 0 0 1px var(--line)}.service img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .4s}.service>div{display:flex;flex-direction:column;align-items:flex-start;padding:var(--s24)}.service p{color:var(--soft);margin-top:var(--s8)}.service .rate{color:var(--gold);font-weight:500;margin:var(--s12) 0 var(--s16)}.service .btn2{margin-top:auto}.service .btn2::after{content:"";position:absolute;inset:0}
+@media(hover:hover){.service:hover img{filter:brightness(1.18)}.service:hover .btn2{background:#fff;color:var(--night);border-color:#fff}}
+@media(max-width:1199px){.service{grid-template-columns:1fr;grid-template-rows:auto 1fr}.service img{aspect-ratio:16/9;height:auto}}@media(max-width:699px){.services{grid-template-columns:1fr;grid-auto-rows:auto;gap:var(--s24)}}
+/* how it works: the same five windows that track a case */
+.steps{list-style:none;margin:var(--s32-48) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s16-24)}.steps li::before{content:"";display:block;height:2.5rem;margin-bottom:var(--s16);background:linear-gradient(var(--gold),var(--gold)) 0 100%/100% calc(clamp(0,(var(--p,1) - .25)*2.2 - var(--n)*.16,1)*100%) no-repeat var(--violet)}.steps p{color:var(--soft);margin-top:var(--s8)}
+@media(max-width:899px){.steps{grid-template-columns:1fr;gap:0}.steps li{display:grid;grid-template-columns:2.25rem minmax(0,1fr);column-gap:var(--s16);padding:var(--s16) 0;border-top:1px solid var(--line)}.steps li::before{height:2.75rem;margin:var(--s4) 0 0;grid-row:1/3}.steps h3,.steps p{grid-column:2}}
+/* what we refuse, and the three questions */
+.pair{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s32-96);align-items:start}.pair .lead{margin-bottom:0}
+.no{list-style:none;margin:0;padding:0}.no li{display:flex;justify-content:space-between;align-items:center;gap:var(--s24);padding:var(--s16) 0;border-top:1px solid var(--line);font-size:var(--t3);line-height:var(--l3)}.no li:last-child{border-bottom:1px solid var(--line)}.no li::after{content:"";flex:none;width:1.25rem;height:1.5rem;background:linear-gradient(var(--gold),var(--gold)) 0 0/100% calc((1 - clamp(0,(var(--p,1) - .5)*4,1))*100%) no-repeat var(--deep);box-shadow:inset 0 0 0 1px var(--line)}
+[data-q]{display:flex;justify-content:space-between;align-items:center;gap:var(--s16) var(--s32);padding:var(--s16) 0;border-top:1px solid var(--line)}[data-q] p{margin:0;max-width:27rem}.yn{display:flex;gap:var(--s8);flex:none}.yn button{min-width:4rem;min-height:3rem;background:transparent;border:2px solid var(--edge);color:#fff;font:600 var(--t2)/var(--l2) Inter,sans-serif;cursor:pointer}@media(hover:hover){.yn button:hover{border-color:#fff}}.yn button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--night)}
+.res{margin-top:var(--s4);padding:var(--s24) var(--s24);background:var(--pine);transition:background .3s}.res p{margin:var(--s4) 0 0}[data-state=ok] .res{background:#14584F}[data-state=no] .res{background:var(--violet)}
+@media(max-width:899px){.pair{grid-template-columns:1fr}}@media(max-width:559px){[data-q]{display:block}.yn{margin-top:var(--s16)}.yn button{flex:1}}
+/* the record: each figure beside its windows */
+.rec{margin-top:var(--s24-32)}.rec>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr);gap:var(--s16) var(--s24-48);align-items:center;padding:var(--s24) 0;border-top:1px solid #2C6A63}.rec p{margin:0}.rec .disp{font:700 var(--t7-9)/var(--l7-9) 'Cormorant Garamond',Georgia,serif;font-variant-numeric:lining-nums;color:var(--gold);white-space:nowrap}.rec .r-lab{font-weight:600}.rec .r-say{color:#CFE3DF}
+.r-win{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:var(--g)}.r-win i{display:block;position:relative;overflow:hidden;background:#175650;aspect-ratio:1/1.14}.r-win i::before{content:"";position:absolute;inset:0;background:#E9B949;opacity:0;transition:opacity .6s var(--d)}.r-win i.w::before{background:#F7DC93}.on .r-win i::before{opacity:1}
+.r-wall .r-win{--n:40;--g:.25rem}[data-blinds] .r-win,[data-nights] .r-win{--g:.5rem;max-width:22rem}[data-blinds] i,[data-nights] i{aspect-ratio:1/1.25}
+[data-blinds] i::before{opacity:1}[data-blinds] i::after{content:"";position:absolute;inset:0 0 10%;background:repeating-linear-gradient(#59296F 0 .25rem,#3A1850 .25rem .375rem);transform:translateY(-100%);transition:transform 1s cubic-bezier(.3,.8,.3,1) var(--d)}.on[data-blinds] i::after{transform:none}[data-nights] i:last-child::before{background:#fff}
+.hush{padding-top:var(--s32);border-top:1px solid #2C6A63}.hush p{margin:var(--s8) 0 0;color:#CFE3DF}
+@media(max-width:699px){.rec>div{grid-template-columns:1fr;gap:var(--s8)}.r-win{margin-top:var(--s12)}.r-wall .r-win{--n:30}}
+/* questions: a plain list that reads top to bottom */
+.qa details{border-top:1px solid var(--line)}.qa details:last-child{border-bottom:1px solid var(--line)}.qa summary{display:flex;justify-content:space-between;gap:var(--s24);padding:var(--s16) 0;font-weight:600;font-size:var(--t2);line-height:var(--l2);cursor:pointer;list-style:none}.qa summary::-webkit-details-marker{display:none}.qa summary::after{content:"";flex:none;width:1rem;height:1rem;margin-top:var(--s8);background:linear-gradient(#fff,#fff) 50%/100% 2px no-repeat,linear-gradient(#fff,#fff) 50%/2px 100% no-repeat}.qa details[open] summary::after{background:linear-gradient(#fff,#fff) 50%/100% 2px no-repeat}.qa p{margin:0;padding:0 var(--s48) var(--s24) 0;color:var(--soft);max-width:40rem}.qa p+p{margin-top:-.625rem}@media(hover:hover){.qa summary:hover{color:var(--gold)}}
+.stay{position:sticky;top:6rem}.stay .btn2{margin-top:var(--s24)}@media(max-width:899px){.stay{position:static}}
+/* contact and footer */
+.ask{display:grid;gap:var(--s8)}.ask label{font-weight:600}.ask input,.ask textarea{width:100%;min-height:3rem;background:var(--deep);color:#fff;border:2px solid var(--edge);border-radius:0;padding:var(--s12) var(--s16);font:400 var(--t2)/var(--l2) Inter,sans-serif;resize:vertical;margin-bottom:var(--s16)}.ask input:focus,.ask textarea:focus{outline:3px solid var(--gold);outline-offset:0;border-color:var(--deep)}.ask .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s16) var(--s24)}.ask .row p{margin:0;color:var(--soft)}.ask .btn{min-width:9rem}.ask [data-note]{margin:var(--s8) 0 0;min-height:1.75rem}@media(max-width:559px){.ask .btn{width:100%}}
+footer{border-top:1px solid var(--line);padding-block:var(--s32);color:var(--soft);font-size:var(--t2);line-height:var(--l2)}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s8) var(--s48)}footer nav{display:flex;flex-wrap:wrap;gap:0 var(--s24)}footer nav a{padding:var(--s8) 0;color:#fff}footer p{margin:0;padding:var(--s8) 0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a href="#top" aria-label="Drishti, top of page"><svg data-logo="word" aria-hidden="true"></svg></a>
+  <button class="open" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main"><a href="#services">Services</a><a href="#process">How It Works</a><a href="#limits">What we refuse</a><a href="#questions">FAQ</a><a href="#begin">Contact</a><a class="login" href="login.html">Log in</a></nav>
+  <a class="leave" href="https://www.google.com" rel="noreferrer">Quick Exit</a>
+</div></header>
+<main id="top">
+<section class="city" id="city"><div class="stage">
+  <canvas aria-hidden="true"></canvas>
+  <div class="say"><div class="wrap">
+    <h1>Know before you decide.</h1>
+    <ul class="vows"><li>100% Confidential</li><li>Alias-Friendly</li><li>Lawful &amp; Ethical</li><li>30-Day Data Purge</li></ul>
+    <div class="acts"><a class="btn" href="login.html#register">Open a Confidential Case</a><a class="btn2" href="#services">Explore Services</a></div>
+  </div></div>
+  <h2 class="facts"><span><i>Facts </i></span><span><i>before </i></span><span><i>feelings.</i></span></h2>
+  <div class="tour" aria-hidden="true"><div><i></i><i></i><i></i><i></i></div><section><p><b>Dating Safety Check</b><span>3–5 days, starting from ₹6,000</span></p><p><b>Pre-Marriage Check</b><span>10–14 days, starting from ₹15,000</span></p><p><b>Marriage Loyalty Check</b><span>2–4 weeks, starting from ₹25,000</span></p><p><b>Child &amp; Home Safety Check</b><span>2–3 weeks, starting from ₹20,000</span></p></section></div>
+</div></section>
+
+<section class="sec" id="services"><div class="wrap">
+  <h2>Services</h2><p>Four checks. Choose the one closest to your situation.</p>
+  <div class="services">
+    <article class="service"><img src="scene-dating.webp" width="900" height="900" alt="An office tower at night with one floor lit" loading="lazy"><div><h3>Dating Safety Check</h3><p>A quick verification before getting serious with someone met online confirming their real identity, job, and whether they are actually single.</p><p class="rate">3–5 days, starting from ₹6,000</p><a class="btn2" href="portal.html#new-dating" aria-label="Select &amp; Start Case: Dating Safety Check">Select &amp; Start Case</a></div></article>
+    <article class="service"><img src="scene-marriage.webp" width="900" height="900" alt="A house covered in wedding lights" loading="lazy"><div><h3>Pre-Marriage Check</h3><p>A complete background check for arranged or love marriages, checking career, education, family background, financial stability, and public court records.</p><p class="rate">10–14 days, starting from ₹15,000</p><a class="btn2" href="portal.html#new-marriage" aria-label="Select &amp; Start Case: Pre-Marriage Check">Select &amp; Start Case</a></div></article>
+    <article class="service"><img src="scene-loyalty.webp" width="900" height="900" alt="A figure in a hat waiting under a street lamp" loading="lazy"><div><h3>Marriage Loyalty Check</h3><p>Discreet, legal observation when a spouse suspects dishonesty, giving them clear, objective facts and peace of mind.</p><p class="rate">2–4 weeks, starting from ₹25,000</p><a class="btn2" href="portal.html#new-loyalty" aria-label="Select &amp; Start Case: Marriage Loyalty Check">Select &amp; Start Case</a></div></article>
+    <article class="service"><img src="scene-child.webp" width="900" height="900" alt="A lit path leading to the door of a home" loading="lazy"><div><h3>Child &amp; Home Safety Check</h3><p>Helping parents and family lawyers gather safe, factual proof about a child’s living environment or caregiver habits during custody situations.</p><p class="rate">2–3 weeks, starting from ₹20,000</p><a class="btn2" href="portal.html#new-child" aria-label="Select &amp; Start Case: Child &amp; Home Safety Check">Select &amp; Start Case</a></div></article>
+  </div>
+</div></section>
+
+<section class="sec" id="process" style="background:var(--plum)"><div class="wrap">
+  <h2>How It Works</h2><p>Five steps. You always know which one you are on.</p>
+  <ol class="steps" data-scene="enter">
+    <li style="--n:0"><h3>Register with any email</h3><p>Email and password only. Use an alias.</p></li>
+    <li style="--n:1"><h3>Select Service &amp; Brief</h3><p>Pick one of four checks and answer its questions.</p></li>
+    <li style="--n:2"><h3>Admin Approval</h3><p>We review each case before any work.</p></li>
+    <li style="--n:3"><h3>Pay to Unlock Case</h3><p>Approved cases start once payment is confirmed.</p></li>
+    <li style="--n:4"><h3>Live Tracking &amp; Final Dossier</h3><p>Follow each stage, then download your report.</p></li>
+  </ol>
+</div></section>
+
+<section class="sec" id="limits"><div class="wrap pair">
+  <div><h2>Lights out on all of this.</h2><p class="lead">We refuse five things, for any fee. The agreement you sign says so in writing.</p></div>
+  <ul class="no"><li data-scene="enter">Wiretapping and hacking</li><li data-scene="enter">Stolen call records</li><li data-scene="enter">Hidden GPS trackers</li><li data-scene="enter">Entering private premises</li><li data-scene="enter">Posing as police</li></ul>
+</div></section>
+
+<section class="sec" id="record" style="background:var(--pine)"><div class="wrap">
+  <h2 id="about" style="max-width:20em">Drishti is a Bengaluru verification service.</h2><p class="lead" style="color:#CFE3DF">Facts before feelings: lawful methods, need-to-know access and calm, documented reporting.</p>
+  <!-- To change a figure, edit the number and the data- value beside it. The windows redraw to match. -->
+  <div class="rec">
+    <div class="r-wall" data-wall="240"><p class="disp"><span data-to="240">240</span>+</p><div><p class="r-lab">Cases Completed</p><p class="r-say">One window for each of them.</p></div><div class="r-win" aria-hidden="true"></div></div>
+    <div data-blinds="6"><p class="disp"><span data-to="100">100</span>%</p><div><p class="r-lab">NDA-Protected</p><p class="r-say">Every blind stays down.</p></div><div class="r-win" aria-hidden="true"></div></div>
+    <div data-nights="9"><p class="disp"><span data-to="9">9</span> days</p><div><p class="r-lab">Avg. Turnaround</p><p class="r-say">Nine nights on average, then your report.</p></div><div class="r-win" aria-hidden="true"></div></div>
+  </div>
+  <div class="hush"><h3>You will not find client reviews here.</h3><p>Every client was promised silence. You would be too.</p></div>
+</div></section>
+
+<section class="sec" id="questions"><div class="wrap pair">
+  <div class="stay"><h2>Frequently asked questions</h2><p class="lead">Is yours not here? Ask us directly. An alias is fine.</p><a class="btn2" href="#begin">Ask in confidence</a></div>
+  <div class="qa">
+    <details open><summary>When does work begin?</summary><p>Only after two things have happened: we have approved your case, and your payment is confirmed.</p><p>We review every case first. You will not be asked to pay before it is approved.</p></details>
+    <details><summary>How long does a check take?</summary><p>A Dating Safety Check usually takes 3 to 5 days and a Pre-Marriage Check 10 to 14 days. A Child &amp; Home Safety Check takes 2 to 3 weeks, and a Marriage Loyalty Check 2 to 4 weeks.</p><p>You can follow each stage from your account.</p></details>
+    <details><summary>Do I need a phone number?</summary><p>No. Any email works and you can use an alias. You can also tell us when it is safe to contact you.</p></details>
+    <details><summary>Is my identity kept confidential?</summary><p>Yes. Every briefing and active case is covered by mutual non-disclosure obligations. We never tell the person you ask about, or anyone else, who you are.</p></details>
+    <details><summary>What if the case can’t be solved?</summary><p>If it cannot be solved after investigation attempts, an eligible refund is issued.</p><p>We do not promise a particular outcome. We report only what we can verify.</p></details>
+    <details><summary>What is off limits?</summary><p>Lawful methods only: no hacking, call-record theft, trespass or illegal GPS. Observation happens in public places, and we never pose as police.</p></details>
+    <details><summary>What do I receive at the end?</summary><p>A final report that you download from your account. Times, places and sources are set out so that a lawyer can use it.</p></details>
+    <details><summary>What happens to my data after the case closes?</summary><p>Raw investigative files are permanently purged 30 days after final dossier delivery unless you submit a written legal-hold request.</p></details>
+  </div>
+</div></section>
+
+<section class="sec" id="check" style="background:var(--plum)" data-check data-state="open"><div class="wrap pair">
+  <div><h2>We also turn some clients down.</h2><p class="lead">Answer three questions to see whether we can take your case.</p></div>
+  <div>
+    <div data-q="a"><p>Is there a restraining order between you and this person?</p><span class="yn"><button value="yes" aria-pressed="false">Yes</button><button value="no" aria-pressed="false">No</button></span></div>
+    <div data-q="b"><p>Do you plan to confront them, or publish what we find?</p><span class="yn"><button value="yes" aria-pressed="false">Yes</button><button value="no" aria-pressed="false">No</button></span></div>
+    <div data-q="c"><p>Do you want access to their phone, accounts or call records?</p><span class="yn"><button value="yes" aria-pressed="false">Yes</button><button value="no" aria-pressed="false">No</button></span></div>
+    <div class="res" data-result aria-live="polite"><h3>Answer the three questions.</h3><p>One yes stops the intake before any details are taken.</p></div>
+  </div>
+</div></section>
+</main>
+
+<section class="sec" id="begin" aria-label="Contact"><div class="wrap pair">
+  <div><h2>Tell us what you need to be sure of.</h2><p class="lead">Any email works and you can use an alias.</p></div>
+  <form class="ask" data-ask><label for="ask-email">Email</label><input id="ask-email" type="email" name="email" autocomplete="email" required>
+    <label for="ask-text">Message</label><textarea id="ask-text" name="message" rows="4" required aria-describedby="ask-hint"></textarea>
+    <div class="row"><p id="ask-hint">Do not share sensitive evidence here.</p><button class="btn">Send</button></div><p data-note role="status"></p></form>
+</div></section>
+<footer><div class="wrap"><p>Drishti Investigation &amp; Risk Advisory, Bengaluru</p><nav aria-label="Footer"><a href="#services">Services</a><a href="#questions">FAQ</a><a href="login.html">Log in</a></nav><p>Design prototype. Nothing is sent or saved.</p></div></footer>
+
+<!-- raise ?v= on every push, so returning visitors do not keep old scripts -->
+<script src="logo.js?v=12"></script><script src="motion.js?v=12"></script><script src="content.js?v=12"></script><script src="city.js?v=12"></script>
+<script>
+{
+const { seg, clamp, still } = Motion, mix = (a, b, t) => a + (b - a) * t;
+const cv = document.querySelector('.city canvas'), start = () => { try { return City.start(cv); } catch (e) { return null; } }, city = start(), say = document.querySelector('.say'), facts = document.querySelector('.facts'), caps = [...document.querySelectorAll('.tour p')], dots = [...document.querySelectorAll('.tour i')], panel = document.querySelector('.tour'), big = matchMedia('(min-width: 1024px) and (min-aspect-ratio: 1/1)'), head = document.querySelector('.top .in');
+if (city) {
+  const S = city.sites, Q = Math.PI / 4, tilt = .6; let p = 0, k = still ? 1 : 0, mx = 0;
+  /* camera stops: position, height of view, turn, tilt, where the subject sits on screen */
+  const stops = () => { const w = cv.clientWidth, h = cv.clientHeight, bar = head.offsetHeight, ph = w <= 820 || h > w, a = w / h, base = say.offsetTop + say.querySelector('h1').offsetTop, room = (base - bar) / h, view = ph ? Math.max(46 / a, 36 / Math.max(.2, room)) : Math.max(38 / (1 - bar / h), 77 / a), mid = ph ? 1 - (bar + (base - bar) / 2) / h * 2 : Math.min(.10, .10 - bar / h + 74 / 900), wide = big.matches, on = ph ? [0, .42] : wide ? [.43, -.04] : [.42, .06], near = v => wide ? v * Math.max(.86, 1.42 / a) : v;
+    return [ { t: [0, 16.8, 0], view, yaw: 0, pitch: 0, shift: ph ? [0, mid] : [.43, mid] }, { t: [18, 6, 2], view: ph ? 92 : 62, yaw: Q, pitch: tilt, shift: [0, ph ? -.2 : 0] }, { t: S.one, view: ph ? 36 : 24, yaw: Q, pitch: tilt, shift: ph ? [.1, -.45] : [.55, -.12] },
+      { t: S.office, view: ph ? 62 : near(36), yaw: Q, pitch: tilt, shift: on }, { t: S.home, view: ph ? 54 : near(25), yaw: Q, pitch: tilt, shift: on }, { t: S.street, view: ph ? 46 : near(23), yaw: Q, pitch: tilt, shift: on }, { t: S.trail, view: ph ? 66 : near(31), yaw: Q, pitch: tilt, shift: on } ]; };
+  const marks = [0, .15, .31, .46, .61, .76, .91], soft = t => t * t * t * (t * (t * 6 - 15) + 10);
+  /* one continuous path through every stop: the camera slows near each scene but never jerks */
+  const curve = (a, b, c, d, t) => .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
+  const show = () => { const K = stops(); let i = 0; while (i < 5 && p > marks[i + 1]) i++; const g = seg(p, marks[i], marks[i + 1]), f = mix(g, soft(g), .80), A = K[Math.max(0, i - 1)], B = K[i], C = K[i + 1], D = K[Math.min(6, i + 2)], L = k => B[k].map((v, n) => curve(A[k][n], v, C[k][n], D[k][n], f)), view = B.view * (C.view / B.view) ** f, yaw = mix(B.yaw, C.yaw, f);
+    const out = soft(seg(p, .02, .15)), dark = soft(seg(p, .17, .275)), back = soft(seg(p, .385, .47)), rise = soft(seg(p, .015, .15));
+    city.set({ t: L('t'), view: big.matches && i >= 3 ? view * (1 + .75 * Math.sin(Math.PI * f) ** 2) : view, yaw: yaw + mx * .05 * (1 - seg(p, 0, .15)), pitch: mix(B.pitch, C.pitch, f), shift: L('shift'), rise, lights: [k * (1 - out), (.42 * out * (1 - dark) + .30 * back) * k, 0, seg(p, .22, .29) * (1 - seg(p, .40, .46))], scenes: [soft(seg(p, .545, .62)), soft(seg(p, .39, .455)), soft(seg(p, .69, .75)), seg(p, .85, .985)] });
+    const o = soft(seg(p, .008, .07)); say.style.transform = `translateY(${-o * 60}px)`; say.style.opacity = 1 - o; say.style.visibility = o === 1 ? 'hidden' : ''; facts.classList.toggle('on', p > .22 && p < .405); panel.classList.toggle('on', p > marks[3] - .055);
+    const live = p < .535 ? 0 : p < .685 ? 1 : p < .835 ? 2 : 3; caps.forEach((c, n) => c.classList.toggle('on', n === live)); dots.forEach((d, n) => d.classList.toggle('on', n <= live)); };
+  if (still) { show(); } else { let to = 0, wantX = 0, t0, last, on = false; const step = t => { const dt = Math.min(50, t - (last ?? t - 16)); last = t; t0 ??= t; k = clamp((t - t0) / 2400); const e = 1 - Math.exp(-dt / 190); p += (to - p) * e; mx += (wantX - mx) * e; const busy = k < 1 || Math.abs(to - p) > .00008 || Math.abs(wantX - mx) > .002; if (!busy) p = to; show(); on = busy; if (busy) requestAnimationFrame(step); else last = undefined; }, go = () => { if (!on) { on = true; requestAnimationFrame(step); } };
+    const sec = document.querySelector('#city'), stage = sec.querySelector('.stage'), read = () => { const r = sec.getBoundingClientRect(); to = clamp(-r.top / (r.height - stage.offsetHeight)); go(); }; addEventListener('scroll', read, { passive: true }); addEventListener('resize', read); read(); addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && scrollY < innerHeight) { wantX = e.clientX / innerWidth - .5; go(); } }, { passive: true }); }
+  new ResizeObserver(show).observe(cv); new ResizeObserver(show).observe(say); document.fonts.ready.then(show);
+} else {
+  /* no WebGL: show the logo flat and leave out the tour; the services grid below has everything */
+  document.documentElement.classList.add('still', 'flat'); const c = cv.cloneNode(); cv.replaceWith(c);
+  const flat = () => { const w = c.width = c.clientWidth * 2, h = c.height = c.clientHeight * 2, x = c.getContext('2d'), k = Math.min(w / 1700, h / 1250); x.fillStyle = '#2C1240'; x.fillRect(0, 0, w, h); x.setTransform(k, 0, 0, k, w / 2 - 1023 * k, h / 2 - 800 * k + head.offsetHeight); x.fillStyle = '#F0C45A'; for (const n of ['hat', 'eye', 'iris']) x.fill(new Path2D(LOGO[n]), 'evenodd'); };
+  new ResizeObserver(flat).observe(c);
+}
+}
+</script>
+</body>
+</html>
