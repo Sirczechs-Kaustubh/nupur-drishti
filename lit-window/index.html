@@ -10,7 +10,7 @@
 /* Smart TV browsers are often years old. Tailwind 4 needs cascade layers, so browsers without them get older.css:
    the same classes as plain CSS. If you add a new Tailwind class to this page, add it there too. */
 { const old = !window.CSSLayerBlockRule || /[?&]old\b/.test(location.search), root = document.documentElement;
-  if (old) document.write('<link rel="stylesheet" href="older.css">');
+  if (old) document.write('<link rel="stylesheet" href="older.css?v=10">');
   if (/SMART-?TV|Tizen.*TV|Web0S|WebOS|BRAVIA|Android TV|GoogleTV|AFT[A-Z]|HbbTV|NetCast|VIDAA|CrKey/i.test(navigator.userAgent) || /[?&]tv\b/.test(location.search)) root.classList.add('tv'); }
 </script>
 <style type="text/tailwindcss">
@@ -303,7 +303,8 @@ br.wide{display:inline}
   <footer class="bg-night"><div class="wrap py-8 flex flex-wrap justify-between gap-x-10 gap-y-2 text-[1rem]"><span>Drishti Investigation &amp; Risk Advisory, Bengaluru</span><span>Design prototype. Nothing is sent or saved.</span></div></footer>
 </section>
 
-<script src="logo.js"></script><script src="motion.js"></script><script src="content.js"></script><script src="city.js"></script>
+<!-- raise ?v= on every push, so returning visitors do not keep old scripts -->
+<script src="logo.js?v=10"></script><script src="motion.js?v=10"></script><script src="content.js?v=10"></script><script src="city.js?v=10"></script>
 <script>
 {
 const { seg, clamp, still } = Motion, mix = (a, b, t) => a + (b - a) * t, hard = t => t < .5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2;
