@@ -49,7 +49,8 @@ const DOUBTS = [
     let r = 7; const rand = () => (r = r * 16807 % 2147483647) / 2147483647; rand();
     for (let i = 0; i < n; i++) { const w = document.createElement('i'), q = rand(); if (kind === 'wall' && q > .8) w.className = 'w'; w.style.setProperty('--d', (kind === 'wall' ? (i / n * .55 + q * .45) * 1500 : i * 130) + 'ms'); win.append(w); }
     if (Motion.still) { box.classList.add('on'); return; }
-    num.textContent = 0;
-    new IntersectionObserver((e, o) => { if (!e[e.length - 1].isIntersecting) return; o.disconnect(); box.classList.add('on'); let t0; const run = t => { t0 = t0 || t; const p = Math.min(1, (t - t0) / (kind === 'wall' ? 1800 : 1200)); num.textContent = Math.round(to * p); if (p < 1) requestAnimationFrame(run); }; requestAnimationFrame(run); }, { threshold: .35 }).observe(box);
+    /* the real figure stays in the page until the box comes into view, so search engines and screen readers never read 0 */
+    let ready = false;
+    new IntersectionObserver((e, o) => { const now = e[e.length - 1]; if (!now.isIntersecting) return; if (!ready) { ready = true; num.textContent = 0; } if (now.intersectionRatio < .35) return; o.disconnect(); box.classList.add('on'); let t0; const run = t => { t0 = t0 || t; const p = Math.min(1, (t - t0) / (kind === 'wall' ? 1800 : 1200)); num.textContent = Math.round(to * p); if (p < 1) requestAnimationFrame(run); }; requestAnimationFrame(run); }, { threshold: [0, .35] }).observe(box);
   });
 })();
